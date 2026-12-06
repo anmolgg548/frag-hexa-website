@@ -3,42 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Frag Hexa — Play Daily Tournaments & Win Coin Rewards</title>
-  <meta name="description" content="Frag Hexa – a competitive tournament app for mobile gamers. Join daily Free Fire MAX custom rooms and withdraw your winnings via UPI." />
+  <title>Frag Hexa — Free Fire MAX Tournament App</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;0,900;1,800;1,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
 
-  <!-- TOP ESPORTS HUD NAVBAR -->
+  <!-- NAVBAR -->
   <header class="navbar">
     <div class="container nav-inner">
       <a href="#home" class="brand">
-        <div class="brand-crest" aria-hidden="true">
-          <svg viewBox="0 0 48 48" fill="none">
-            <polygon points="24,2 44,13 44,35 24,46 4,35 4,13" fill="#0B0F17" stroke="url(#crestStroke)" stroke-width="2.5"/>
-            <path d="M16 11L20 15L24 9L28 15L32 11L30 18H18L16 11Z" fill="#FACC15"/>
-            <text x="24" y="33" text-anchor="middle" fill="#FFFFFF" font-family="Barlow Condensed, sans-serif" font-weight="900" font-size="15">FH</text>
-            <defs>
-              <linearGradient id="crestStroke" x1="4" y1="4" x2="44" y2="44" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#FF6B00"/>
-                <stop offset="0.5" stop-color="#FACC15"/>
-                <stop offset="1" stop-color="#38BDF8"/>
-              </linearGradient>
-            </defs>
-          </svg>
-        </div>
-        <div class="brand-wordmark">
-          <span class="bw-top">FRAG</span>
-          <span class="bw-bot">HEXA</span>
-        </div>
+        <span class="brand-hex">FH</span>
+        <span class="brand-text">Frag <span class="accent-grad-text">Hexa</span></span>
       </a>
 
       <nav class="nav-links" id="navLinks">
-        <a href="#home" class="nav-link active">🏠 Home</a>
-        <a href="#modes" class="nav-link">🎮 Game Modes</a>
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#modes" class="nav-link">Game Modes</a>
         <a href="#features" class="nav-link">Features</a>
         <a href="#how-it-works" class="nav-link">How It Works</a>
         <a href="#faq" class="nav-link">FAQ</a>
@@ -55,306 +38,129 @@
       </nav>
 
       <div class="nav-actions">
-        <button class="btn btn-gold download-trigger" type="button">
-          ⬇ Download APP
-        </button>
+        <div class="theme-picker-wrap">
+          <button class="theme-btn" id="themeToggleBtn" type="button" title="Change Gradient Theme">
+            <span class="theme-dot"></span> Theme
+          </button>
+          <div class="theme-popover" id="themePopover">
+            <div class="tp-head">
+              <strong>Select Gradient Theme</strong>
+              <span>12 Presets</span>
+            </div>
+            <div class="theme-grid" id="themeGrid"></div>
+          </div>
+        </div>
+
+        <button class="btn btn-primary download-trigger" type="button">⬇ Download App</button>
         <button class="mobile-toggle" id="mobileToggle" type="button" aria-label="Menu">☰</button>
       </div>
     </div>
   </header>
 
-  <!-- FIRE & LIGHTNING HERO SECTION -->
+  <!-- HERO -->
   <section class="hero" id="home">
-    <div class="hero-bg-layer"></div>
-    <div class="hero-fire-glow"></div>
-    <div class="hero-ice-glow"></div>
-    <div class="hero-shards"></div>
-
+    <div class="hero-slant"></div>
     <div class="container hero-grid">
-      <!-- LEFT HERO COPY -->
-      <div class="hero-left">
-        <div class="security-pill">
-          <span class="sec-ico">🛡️</span> Safe, Trusted and Secure Tournaments
-        </div>
-
-        <h1 class="hero-title">
-          Play Daily Tournaments. <span class="gold-gradient-text">Win Coin Rewards.</span>
-        </h1>
-
-        <p class="hero-subtitle">
-          Frag Hexa – a competitive tournament app for mobile gamers. Join daily Free Fire MAX custom rooms and withdraw your winnings via UPI.
-        </p>
+      <div class="hero-content">
+        <div class="pill-badge"><span>⚡</span> Skill-based eSports tournaments</div>
+        <h1 class="hero-title">Play Daily Tournaments. Win Coin Rewards.</h1>
+        <p class="hero-subtitle">Frag Hexa — a competitive tournament app for mobile gamers. Join daily Free Fire MAX custom rooms and withdraw your winnings via UPI.</p>
 
         <div class="hero-ctas">
-          <button class="btn btn-gold btn-lg download-trigger" type="button">
-            ▶ Download APK
-          </button>
-          <a href="#how-it-works" class="btn btn-ghost btn-lg">
-            See how it works →
-          </a>
+          <button class="btn btn-primary btn-lg download-trigger" type="button">▶ Download APK</button>
+          <a href="#how-it-works" class="btn btn-outline btn-lg">See how it works →</a>
         </div>
 
-        <div class="hero-trust-pills">
-          <span>✔ Free & Instant Access</span>
-          <span>✔ Join Duos & Squads</span>
-          <span>✔ Room ID in the app</span>
+        <div class="hero-checks">
+          <span>✓ Free & paid matches</span>
+          <span>✓ Solo, Duo & Squad</span>
+          <span>✓ Room ID in the app</span>
         </div>
       </div>
 
-      <!-- CENTER TIGER MASCOT CREST -->
-      <div class="hero-center">
-        <div class="hud-float-badge top-left">
-          <span class="hb-ico">📅</span>
-          <div>
-            <strong>Daily Matches</strong>
-            <small>Play & Win Now!</small>
-          </div>
+      <div class="hero-visual">
+        <div class="float-chip chip-top">
+          <div class="chip-ico dark">🏆</div>
+          <div><strong>Daily Matches</strong><small>Free Fire MAX</small></div>
         </div>
 
-        <div class="mascot-emblem">
-          <svg viewBox="0 0 360 360" fill="none" class="tiger-shield-svg">
-            <defs>
-              <linearGradient id="fireIceBorder" x1="20" y1="20" x2="340" y2="340" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#FF5500"/>
-                <stop offset="45%" stop-color="#FACC15"/>
-                <stop offset="55%" stop-color="#38BDF8"/>
-                <stop offset="100%" stop-color="#0284C7"/>
-              </linearGradient>
-              <linearGradient id="shieldCore" x1="180" y1="30" x2="180" y2="330" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#151D2B"/>
-                <stop offset="100%" stop-color="#06090F"/>
-              </linearGradient>
-              <linearGradient id="goldMetallic" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#FEF08A"/>
-                <stop offset="50%" stop-color="#FACC15"/>
-                <stop offset="100%" stop-color="#CA8A04"/>
-              </linearGradient>
-              <linearGradient id="silverMetallic" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#FFFFFF"/>
-                <stop offset="55%" stop-color="#CBD5E1"/>
-                <stop offset="100%" stop-color="#64748B"/>
-              </linearGradient>
-            </defs>
-
-            <!-- Outer Energy Hexagon Shield -->
-            <polygon points="180,26 312,96 312,248 180,334 48,248 48,96" fill="url(#shieldCore)" stroke="url(#fireIceBorder)" stroke-width="6"/>
-            <polygon points="180,40 298,103 298,240 180,318 62,240 62,103" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>
-
-            <!-- Royal Crown -->
-            <path d="M126 64L145 84L164 56L180 82L196 56L215 84L234 64L224 98H136L126 64Z" fill="url(#goldMetallic)" stroke="#78350F" stroke-width="2"/>
-            <circle cx="164" cy="52" r="4" fill="#FF5500"/>
-            <circle cx="180" cy="48" r="5" fill="#38BDF8"/>
-            <circle cx="196" cy="52" r="4" fill="#FF5500"/>
-
-            <!-- Stylized Cyber Tiger Head -->
-            <path d="M118 112L142 98H218L242 112L252 152L232 188L180 206L128 188L108 152L118 112Z" fill="#1E293B" stroke="#F59E0B" stroke-width="2.5"/>
-            <!-- Tiger Stripes -->
-            <path d="M132 114L152 126L138 134Z" fill="#FF6B00"/>
-            <path d="M228 114L208 126L222 134Z" fill="#38BDF8"/>
-            <path d="M180 104L172 124H188L180 104Z" fill="#FACC15"/>
-            <!-- Fierce Glowing Eyes -->
-            <polygon points="142,140 166,146 148,154" fill="#FF5500"/>
-            <polygon points="218,140 194,146 212,154" fill="#38BDF8"/>
-            <!-- Roaring Jaw & Fangs -->
-            <polygon points="156,168 204,168 196,194 164,194" fill="#090D16" stroke="#94A3B8" stroke-width="1.5"/>
-            <polygon points="163,168 169,182 174,168" fill="#FFFFFF"/>
-            <polygon points="197,168 191,182 186,168" fill="#FFFFFF"/>
-            <polygon points="166,194 171,183 176,194" fill="#FFFFFF"/>
-            <polygon points="194,194 189,183 184,194" fill="#FFFFFF"/>
-
-            <!-- FRAG HEXA Esports Typography Banner -->
-            <rect x="44" y="196" width="272" height="94" rx="14" fill="#070B12" stroke="url(#fireIceBorder)" stroke-width="3"/>
-            <text x="180" y="236" text-anchor="middle" fill="url(#silverMetallic)" font-family="Barlow Condensed, sans-serif" font-weight="900" font-style="italic" font-size="46" letter-spacing="2">FRAG</text>
-            <text x="180" y="278" text-anchor="middle" fill="url(#goldMetallic)" font-family="Barlow Condensed, sans-serif" font-weight="900" font-style="italic" font-size="48" letter-spacing="2">HEXA</text>
-
-            <!-- Bottom Ribbon -->
-            <rect x="82" y="294" width="196" height="22" rx="11" fill="#0F172A" stroke="#FACC15" stroke-width="1.5"/>
-            <text x="180" y="309" text-anchor="middle" fill="#F8FAFC" font-family="Inter, sans-serif" font-weight="800" font-size="10" letter-spacing="2.2">PLAY • COMPETE • WIN</text>
-          </svg>
-        </div>
-      </div>
-
-      <!-- RIGHT LIVE TOURNAMENT HUD CARD -->
-      <div class="hero-right">
-        <div class="live-hud-card">
-          <div class="hud-top">
-            <span class="hud-brand">FRAG HEXA</span>
-            <span class="hud-live"><span class="pulse-dot"></span> LIVE</span>
-          </div>
-
-          <div class="hud-prize-box">
-            <strong>₹1.5k+ Diamond Prize</strong>
-            <span>(Bruzal • Custom Room)</span>
-          </div>
-
-          <div class="hud-next-label">NEXT MATCH</div>
-          <div class="hud-meta-grid">
-            <div class="hud-meta-box">
-              <span class="hm-ico">🕒</span>
-              <div>
-                <b>C1</b>
-                <small>27/11</small>
+        <div class="phone-stack">
+          <div class="phone-card phone-back">
+            <div class="phone-ui">
+              <div class="p-head"><span>@frag_player</span><span class="p-tag">LVL 4</span></div>
+              <div class="p-box">
+                <small>TOTAL BALANCE</small>
+                <div class="p-bal">⬡ 250.00 <small>Coins</small></div>
+                <div class="p-row"><span>Deposit: 100</span><span class="p-accent">Win: 150</span></div>
+                <div class="p-btn">Add Coins</div>
               </div>
-            </div>
-            <div class="hud-meta-box">
-              <span class="hm-ico">📅</span>
-              <div>
-                <b>C4</b>
-                <small>9/10</small>
-              </div>
+              <div class="p-sub">Recent activity</div>
+              <div class="p-row"><span>Match Reward</span><span class="p-accent">+26</span></div>
+              <div class="p-row"><span>CS 1vs1 Entry</span><span class="muted">-15</span></div>
             </div>
           </div>
 
-          <div class="hud-slots">
-            <small>LEFT SLOTS</small>
-            <strong>78/100</strong>
-            <div class="slots-bar"><span style="width: 78%"></span></div>
-          </div>
-
-          <button class="btn btn-gold btn-block download-trigger" type="button">
-            ⬇ Join Now →
-          </button>
-        </div>
-
-        <div class="hud-float-badge bottom-right">
-          <span class="hb-ico gold">👑</span>
-          <div>
-            <strong>Win Coins</strong>
-            <small>Play and Earn</small>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- HERO BOTTOM TOURNAMENT HEADER BAR -->
-    <div class="hero-bottom-bar">
-      <div class="container hbb-inner">
-        <div class="hbb-left">
-          <div class="trophy-box">🏆</div>
-          <div>
-            <h2>Our <span class="gold-text">Tournaments</span></h2>
-            <p>Join exciting tournaments and win big rewards</p>
+          <div class="phone-card phone-front">
+            <div class="phone-ui">
+              <div class="p-head"><span>FRAG HEXA</span><span class="p-tag live">LIVE</span></div>
+              <div class="p-banner">25% Extra Bonus on First Deposit</div>
+              <div class="p-sub">GAME MODES</div>
+              <div class="p-grid">
+                <div class="p-cell"><small>1 open</small><b>CS 1VS1</b></div>
+                <div class="p-cell"><small>12 open</small><b>CS HEAD</b></div>
+                <div class="p-cell"><small>8 open</small><b>LW 1VS1</b></div>
+                <div class="p-cell"><small>19 open</small><b>LW HEAD</b></div>
+                <div class="p-cell"><small>5 open</small><b>PER KILL</b></div>
+                <div class="p-cell"><small>2 open</small><b>FREE</b></div>
+              </div>
+              <div class="p-nav"><span class="active">Home</span><span>Matches</span><span>Rank</span><span>Wallet</span></div>
+            </div>
           </div>
         </div>
-        <a href="#modes" class="btn btn-outline-gold">View All Matches →</a>
+
+        <div class="float-chip chip-bottom">
+          <div class="chip-ico grad">💳</div>
+          <div><strong>Win Coins</strong><small>Withdraw or redeem</small></div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- TRUST STRIP & LIVE STATS BAR -->
-  <section class="section-dark-alt">
+  <!-- TRUST STRIP & DARK STATS BAR -->
+  <section class="stats-wrap">
     <div class="container">
       <div class="trust-strip">
-        <div class="trust-item">
-          <div class="trust-ico fire">⚡</div>
-          <div><strong>Instant wallet</strong><span>Coins ready to play</span></div>
-        </div>
-        <div class="trust-item">
-          <div class="trust-ico gold">💳</div>
-          <div><strong>UPI payouts</strong><span>Withdraw Win Coins</span></div>
-        </div>
-        <div class="trust-item">
-          <div class="trust-ico ice">🛡️</div>
-          <div><strong>Fair play</strong><span>Transparent results</span></div>
-        </div>
-        <div class="trust-item">
-          <div class="trust-ico green">🕒</div>
-          <div><strong>Real support</strong><span>Telegram & email</span></div>
-        </div>
+        <div class="trust-item"><div class="trust-ico">⚡</div><div><strong>Instant wallet</strong><span>Coins ready to play</span></div></div>
+        <div class="trust-item"><div class="trust-ico">💳</div><div><strong>UPI payouts</strong><span>Withdraw Win Coins</span></div></div>
+        <div class="trust-item"><div class="trust-ico">🛡</div><div><strong>Fair play</strong><span>Transparent results</span></div></div>
+        <div class="trust-item"><div class="trust-ico">🕒</div><div><strong>Real support</strong><span>Telegram & email</span></div></div>
       </div>
 
-      <div class="stats-hud-bar">
-        <div class="stat-box">
-          <div class="stat-num fire-text">472+</div>
-          <div class="stat-label">Registered players</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-num gold-text">60+</div>
-          <div class="stat-label">Matches completed</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-num ice-text">12</div>
-          <div class="stat-label">Game modes live</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-num green-text">Daily</div>
-          <div class="stat-label">New tournaments</div>
-        </div>
+      <div class="dark-stats-bar">
+        <div class="stat-box"><div class="stat-num" id="statPlayers">472</div><div class="stat-label">Registered players</div></div>
+        <div class="stat-box"><div class="stat-num" id="statMatches">60</div><div class="stat-label">Matches completed</div></div>
+        <div class="stat-box"><div class="stat-num" id="statModes">12</div><div class="stat-label">Game modes live</div></div>
+        <div class="stat-box"><div class="stat-num">Daily</div><div class="stat-label">New tournaments</div></div>
       </div>
     </div>
   </section>
 
-  <!-- GAME MODES CAROUSEL -->
-  <section class="section-dark" id="modes">
+  <!-- GAME MODES -->
+  <section class="section" id="modes">
     <div class="container">
       <div class="eyebrow">— Game Modes</div>
-      <h2 class="section-title">Pick your battle. <span class="gold-text">Own the arena.</span></h2>
+      <h2 class="section-title">Pick your battle. Own the arena.</h2>
       <p class="section-sub">From free-entry practice to high-stakes lobbies — choose the mode that matches your skill and your style.</p>
 
       <div class="modes-track" id="modesTrack">
-        <div class="mode-card fire-edge">
-          <span class="mode-tag">ELIMINATION</span>
-          <div class="mode-art">🎯</div>
-          <h3>Per kill</h3>
-          <p>Earn Win Coins for every confirmed kill in custom BR lobbies.</p>
-          <button class="mode-join download-trigger" type="button">Join in App →</button>
-        </div>
-
-        <div class="mode-card ice-edge">
-          <span class="mode-tag">CLASH SQUAD</span>
-          <div class="mode-art">⚔️</div>
-          <h3>CS 1vs1</h3>
-          <p>Pure 1v1 custom room duel on Bermuda with standard tournament rules.</p>
-          <button class="mode-join download-trigger" type="button">Join in App →</button>
-        </div>
-
-        <div class="mode-card gold-edge">
-          <span class="mode-tag">HEADSHOT</span>
-          <div class="mode-art">💀</div>
-          <h3>CS Head</h3>
-          <p>Only headshot kills count — precision aim decides the winner.</p>
-          <button class="mode-join download-trigger" type="button">Join in App →</button>
-        </div>
-
-        <div class="mode-card ice-edge">
-          <span class="mode-tag">LONE WOLF</span>
-          <div class="mode-art">🐺</div>
-          <h3>LW 1vs1</h3>
-          <p>Fast-paced Iron Cage 1v1 showdown with instant result payout.</p>
-          <button class="mode-join download-trigger" type="button">Join in App →</button>
-        </div>
-
-        <div class="mode-card fire-edge">
-          <span class="mode-tag">IRON CAGE</span>
-          <div class="mode-art">🔥</div>
-          <h3>LW head</h3>
-          <p>1v1 headshot rules with strict no-fist and no-grenade enforcement.</p>
-          <button class="mode-join download-trigger" type="button">Join in App →</button>
-        </div>
-
-        <div class="mode-card gold-edge">
-          <span class="mode-tag">STARTER</span>
-          <div class="mode-art">⚡</div>
-          <h3>LW 10RS</h3>
-          <p>Low-entry quick matches built for daily grinding and streak XP.</p>
-          <button class="mode-join download-trigger" type="button">Join in App →</button>
-        </div>
-
-        <div class="mode-card ice-edge">
-          <span class="mode-tag">DUO</span>
-          <div class="mode-art">🛡️</div>
-          <h3>CS 2vs2</h3>
-          <p>Team up with your duo partner and dominate the Clash Squad arena.</p>
-          <button class="mode-join download-trigger" type="button">Join in App →</button>
-        </div>
-
-        <div class="mode-card fire-edge">
-          <span class="mode-tag">PRACTICE</span>
-          <div class="mode-art">🎁</div>
-          <h3>Free Match</h3>
-          <p>Zero entry fee rooms open daily to warm up and win real coins.</p>
-          <button class="mode-join download-trigger" type="button">Join in App →</button>
-        </div>
+        <div class="mode-card"><span class="mode-tag">ELIMINATION</span><div class="mode-art">🎯</div><h3>Per kill</h3><p>Earn Win Coins for every confirmed kill.</p></div>
+        <div class="mode-card"><span class="mode-tag">CLASH SQUAD</span><div class="mode-art">⚔️</div><h3>CS 1vs1</h3><p>Pure 1v1 custom room duel on Bermuda.</p></div>
+        <div class="mode-card"><span class="mode-tag">HEADSHOT</span><div class="mode-art">💀</div><h3>CS Head</h3><p>Only headshot kills count — precision wins.</p></div>
+        <div class="mode-card"><span class="mode-tag">LONE WOLF</span><div class="mode-art">🐺</div><h3>LW 1vs1</h3><p>Fast-paced Iron Cage 1v1 showdown.</p></div>
+        <div class="mode-card"><span class="mode-tag">IRON CAGE</span><div class="mode-art">🔥</div><h3>LW head</h3><p>1v1 headshot rules with fist ban.</p></div>
+        <div class="mode-card"><span class="mode-tag">STARTER</span><div class="mode-art">⚡</div><h3>LW 10RS</h3><p>Low-entry quick matches for daily grind.</p></div>
+        <div class="mode-card"><span class="mode-tag">DUO</span><div class="mode-art">🛡️</div><h3>CS 2vs2</h3><p>Team up with your duo partner and win.</p></div>
+        <div class="mode-card"><span class="mode-tag">PRACTICE</span><div class="mode-art">🎁</div><h3>Free Match</h3><p>Zero entry fee lobbies to practice & earn.</p></div>
       </div>
 
       <div class="carousel-controls">
@@ -364,146 +170,78 @@
     </div>
   </section>
 
-  <!-- WHY FRAG HEXA (6 FEATURE CARDS) -->
-  <section class="section-dark-alt" id="features">
+  <!-- FEATURES -->
+  <section class="section section-muted" id="features">
     <div class="container">
       <div class="eyebrow">— Why Frag Hexa</div>
-      <h2 class="section-title">Built for players who <span class="ice-text">play to win</span></h2>
+      <h2 class="section-title">Built for players who play to win</h2>
       <p class="section-sub">Everything you need to compete, earn and grow — in one clean, fast app.</p>
 
       <div class="features-grid">
-        <div class="feature-card">
-          <div class="f-icon gold">🏆</div>
-          <h3>Daily Tournaments</h3>
-          <p>Solo, Duo and Squad matches across many Free Fire MAX modes — new rooms open every day, from free entry to bigger prize pools.</p>
-        </div>
-        <div class="feature-card featured">
-          <div class="f-icon fire">⏯</div>
-          <h3>Clear, Separate Wallets</h3>
-          <p>Deposit Coins and Win Coins are kept apart, and every credit and debit is recorded in your wallet history so you always know where you stand.</p>
-        </div>
-        <div class="feature-card">
-          <div class="f-icon ice">💳</div>
-          <h3>Win Coins & Rewards</h3>
-          <p>Your winnings land in your Win Coins wallet. Withdraw them via UPI or redeem them as gift cards (minimum withdrawal 50 coins).</p>
-        </div>
-        <div class="feature-card">
-          <div class="f-icon gold">📊</div>
-          <h3>Levels, XP & Streaks</h3>
-          <p>Every match and daily login earns XP. Level up, keep your streak alive and climb the live leaderboards.</p>
-        </div>
-        <div class="feature-card">
-          <div class="f-icon ice">🛡️</div>
-          <h3>Fair Play First</h3>
-          <p>Mandatory POV screen recording, strict anti-cheat enforcement and transparent results keep every tournament clean.</p>
-        </div>
-        <div class="feature-card">
-          <div class="f-icon fire">🎟️</div>
-          <h3>Scrims, Lottery & Store</h3>
-          <p>Compete in custom scrims with round-wise points, join reward draws and spend coins in the in-app store.</p>
-        </div>
+        <div class="feature-card"><div class="f-icon">🏆</div><h3>Daily Tournaments</h3><p>Solo, Duo and Squad matches across many Free Fire MAX modes — new rooms open every day, from free entry to bigger prize pools.</p></div>
+        <div class="feature-card featured"><div class="f-icon">⏯</div><h3>Clear, Separate Wallets</h3><p>Deposit Coins and Win Coins are kept apart, and every credit and debit is recorded in your wallet history so you always know where you stand.</p></div>
+        <div class="feature-card"><div class="f-icon">💳</div><h3>Win Coins & Rewards</h3><p>Your winnings land in your Win Coins wallet. Withdraw them or redeem them as gift cards (minimum withdrawal 50 coins).</p></div>
+        <div class="feature-card"><div class="f-icon">📊</div><h3>Levels, XP & Streaks</h3><p>Every match and daily login earns XP. Level up, keep your streak alive and climb the live leaderboards.</p></div>
+        <div class="feature-card"><div class="f-icon">🛡️</div><h3>Fair Play First</h3><p>Transparent results, mandatory POV screen recording and anti-cheat rules keep every tournament clean, so skill decides the winner.</p></div>
+        <div class="feature-card"><div class="f-icon">🎟️</div><h3>Scrims, Lottery & Store</h3><p>Compete in paid scrims with round-wise points, join reward draws and spend coins in the in-app store.</p></div>
       </div>
     </div>
   </section>
 
-  <!-- CRYSTAL CLEAR WALLET SHOWCASE -->
-  <section class="section-dark">
+  <!-- WALLET SHOWCASE -->
+  <section class="section">
     <div class="container wallet-grid">
       <div>
         <div class="eyebrow">— Your Coins</div>
-        <h2 class="section-title">A wallet that is <span class="gold-text">crystal clear</span></h2>
+        <h2 class="section-title">A wallet that is crystal clear</h2>
         <p class="section-sub">Two simple balances, a full history and quick payouts. You always know what you can spend and what you can withdraw.</p>
 
         <div class="wallet-points">
-          <div class="w-point fire">
-            <span class="w-ico">📥</span>
-            <div>
-              <strong>Deposit Coins</strong>
-              <p>Add coins instantly with UPI (from 10 coins) and use them to join tournaments.</p>
-            </div>
-          </div>
-          <div class="w-point gold">
-            <span class="w-ico">🏅</span>
-            <div>
-              <strong>Win Coins</strong>
-              <p>Earned by winning matches. Withdraw them (minimum 50 coins) or redeem as gift codes.</p>
-            </div>
-          </div>
-          <div class="w-point ice">
-            <span class="w-ico">📜</span>
-            <div>
-              <strong>Full history</strong>
-              <p>Every match reward, entry and payout is recorded in your wallet history.</p>
-            </div>
-          </div>
+          <div class="w-point"><span class="w-ico">📥</span><div><strong>Deposit Coins</strong><p>Add coins with UPI (from 10 coins) and use them to join tournaments.</p></div></div>
+          <div class="w-point"><span class="w-ico">🏅</span><div><strong>Win Coins</strong><p>Earned by winning matches. Withdraw them (minimum 50 coins) or redeem as gift codes.</p></div></div>
+          <div class="w-point"><span class="w-ico">📜</span><div><strong>Full history</strong><p>Every match reward, entry and payout is recorded in your wallet history.</p></div></div>
         </div>
 
-        <button class="btn btn-gold btn-lg download-trigger" type="button">▶ Download APK</button>
+        <button class="btn btn-primary btn-lg download-trigger" type="button">▶ Download APK</button>
       </div>
 
       <div class="wallet-visual">
-        <div class="wallet-glow-bg"></div>
+        <div class="wallet-backdrop"></div>
         <div class="wallet-phones">
-          <div class="hud-phone">
-            <div class="hp-top"><span>← Add Coins</span><span class="hp-pill">₹1 = 1 Coin</span></div>
-            <div class="hp-card">
-              <small>ENTER AMOUNT</small>
-              <div class="hp-val">₹ 100</div>
-              <div class="hp-row"><span>First Bonus</span><span class="gold-text">+25% Extra</span></div>
-              <div class="hp-cta">Pay via UPI</div>
-            </div>
+          <div class="phone-card mini">
+            <div class="p-head"><span>← Add Coins</span><span class="p-tag live">₹1 = 1 Coin</span></div>
+            <div class="p-box"><small>ENTER AMOUNT</small><div class="p-bal">₹ 100</div><div class="p-row"><span>Bonus</span><span class="p-accent">+25% Extra</span></div><div class="p-btn">Pay Now</div></div>
           </div>
-          <div class="hud-phone offset">
-            <div class="hp-top"><span>← Withdraw</span><span class="hp-pill ice">Min 50</span></div>
-            <div class="hp-card">
-              <small>AVAILABLE WIN COINS</small>
-              <div class="hp-val ice-text">⬡ 180.00</div>
-              <div class="hp-row"><span>Method</span><span>UPI Instant</span></div>
-              <div class="hp-cta ice">Withdraw Now</div>
-            </div>
+          <div class="phone-card mini offset">
+            <div class="p-head"><span>← Withdraw</span><span class="p-tag">Min 50</span></div>
+            <div class="p-box"><small>AVAILABLE TO WITHDRAW</small><div class="p-bal p-accent">⬡ 180.00</div><div class="p-row"><span>Payout</span><span>UPI Instant</span></div><div class="p-btn">Withdraw</div></div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 4-STEP PROCESS -->
-  <section class="section-dark-alt" id="how-it-works">
+  <!-- 4 STEPS -->
+  <section class="section section-muted" id="how-it-works">
     <div class="container">
       <div class="eyebrow">— Get Started</div>
-      <h2 class="section-title">From download to <span class="fire-text">winner's circle</span> in 4 steps</h2>
+      <h2 class="section-title">From download to winner's circle in 4 steps</h2>
       <p class="section-sub">Download the app to join daily Free Fire MAX tournaments and win big rewards.</p>
 
       <div class="steps-row">
-        <div class="step-item">
-          <div class="step-box fire">⬇</div>
-          <h3>1. Download</h3>
-          <p>Download the Frag Hexa APK from this website, install it and open the app.</p>
-        </div>
-        <div class="step-item">
-          <div class="step-box ice">👥</div>
-          <h3>2. Sign up</h3>
-          <p>Create your account in a minute with your name, phone number and Free Fire UID.</p>
-        </div>
-        <div class="step-item">
-          <div class="step-box fire">🎯</div>
-          <h3>3. Join a match</h3>
-          <p>Pick a mode, choose your slot (you can add coins from 10).</p>
-        </div>
-        <div class="step-item">
-          <div class="step-box gold">🏆</div>
-          <h3>4. Play & win</h3>
-          <p>Get the Room ID in the app, play in Free Fire MAX and collect your prize.</p>
-        </div>
+        <div class="step-item"><div class="step-box dark">⬇</div><h3>1. Download</h3><p>Download the Frag Hexa APK from this website, install it and open the app.</p></div>
+        <div class="step-item"><div class="step-box dark">👥</div><h3>2. Sign up</h3><p>Create your account in a minute with your name, phone number and Free Fire UID.</p></div>
+        <div class="step-item"><div class="step-box dark">🎯</div><h3>3. Join a match</h3><p>Pick a mode, choose your slot (you can add coins from 10).</p></div>
+        <div class="step-item"><div class="step-box accent">🏆</div><h3>4. Play & win</h3><p>Get the Room ID in the app, play in Free Fire MAX and collect your prize.</p></div>
       </div>
     </div>
   </section>
 
-  <!-- APP PREVIEW GALLERY -->
-  <section class="section-dark">
+  <!-- APP PREVIEW -->
+  <section class="section">
     <div class="container">
       <div class="eyebrow">— App Preview</div>
-      <h2 class="section-title">A look <span class="ice-text">inside the app</span></h2>
+      <h2 class="section-title">A look inside the app</h2>
       <p class="section-sub">Clean, fast and made for mobile — tap any screen to view it full size.</p>
 
       <div class="preview-grid">
@@ -512,7 +250,7 @@
           <h4>Home</h4><p>Game modes & daily streak</p>
         </div>
         <div class="preview-item active" data-title="Wallet — Balance & recent activity" data-desc="Separate Deposit Coins and Win Coins with complete transaction history.">
-          <div class="preview-frame"><div class="pf-top">TOTAL BALANCE</div><div class="pf-big gold-text">⬡ 80.00</div><div class="pf-card">Deposit: 30 | Win: 50</div><div class="pf-btn">Add Coins</div></div>
+          <div class="preview-frame"><div class="pf-top">TOTAL BALANCE</div><div class="pf-big p-accent">⬡ 80.00</div><div class="pf-card">Deposit: 30 | Win: 50</div><div class="pf-btn">Add Coins</div></div>
           <h4>Wallet</h4><p>Balance & recent activity</p>
         </div>
         <div class="preview-item" data-title="Add Coins — Quick UPI top-up" data-desc="Add coins starting from ₹10 via UPI with instant server verification.">
@@ -520,7 +258,7 @@
           <h4>Add Coins</h4><p>Quick UPI top-up</p>
         </div>
         <div class="preview-item" data-title="Withdraw — Payouts & redeem codes" data-desc="Withdraw Win Coins (min 50) directly to UPI or redeem gift cards.">
-          <div class="preview-frame"><div class="pf-top">WITHDRAW</div><div class="pf-big ice-text">50 Coins</div><div class="pf-card">UPI ID / Gift Card</div><div class="pf-btn">Withdraw</div></div>
+          <div class="preview-frame"><div class="pf-top">WITHDRAW</div><div class="pf-big p-accent">50 Coins</div><div class="pf-card">UPI ID / Gift Card</div><div class="pf-btn">Withdraw</div></div>
           <h4>Withdraw</h4><p>Payouts & redeem codes</p>
         </div>
         <div class="preview-item" data-title="Support — Help center" data-desc="Copy your User ID in one tap and connect via Telegram or Email (8 AM – 10 PM).">
@@ -531,16 +269,16 @@
     </div>
   </section>
 
-  <!-- FAQ ACCORDION -->
-  <section class="section-dark-alt" id="faq">
+  <!-- FAQ -->
+  <section class="section section-muted" id="faq">
     <div class="container">
       <div class="eyebrow">— FAQ</div>
-      <h2 class="section-title">Questions? <span class="gold-text">Answered.</span></h2>
+      <h2 class="section-title">Questions? Answered.</h2>
 
       <div class="faq-list" id="faqList">
         <div class="faq-item open">
           <button class="faq-q" type="button"><span>Is Frag Hexa free to use?</span><span class="faq-arrow">⌃</span></button>
-          <div class="faq-a">Downloading and signing up is free. Many matches are free to join. Paid matches use an entry fee, which is always shown clearly before you join.</div>
+          <div class="faq-a">Downloading and signing up is free. Many matches are free to join. Paid matches use an entry fee, which is always shown before you join.</div>
         </div>
         <div class="faq-item">
           <button class="faq-q" type="button"><span>Which games can I play?</span><span class="faq-arrow">⌄</span></button>
@@ -566,24 +304,29 @@
     </div>
   </section>
 
-  <!-- COMMUNITY & BOTTOM CTA -->
-  <section class="section-dark">
+  <!-- COMMUNITY -->
+  <section class="section">
     <div class="container">
       <div class="eyebrow">— Community</div>
-      <h2 class="section-title">Join the <span class="fire-text">Frag Hexa</span> family</h2>
+      <h2 class="section-title">Join the Frag Hexa family</h2>
       <a href="#contact" data-modal="contactModal" class="community-card">
         <div class="comm-ico">💬</div>
         <div>
-          <strong>WhatsApp & Telegram</strong>
-          <span>Join our official channel for instant match alerts, room updates & giveaways</span>
+          <strong>WhatsApp</strong>
+          <span>Join our channel for instant match alerts & offers</span>
         </div>
       </a>
+    </div>
+  </section>
 
+  <!-- BOTTOM CTA BANNER -->
+  <section class="cta-section">
+    <div class="container">
       <div class="cta-banner">
         <div class="cta-left">
-          <h2>Ready to <span class="gold-text">compete?</span></h2>
+          <h2>Ready to compete?</h2>
           <p>Download Frag Hexa now, join today's tournaments and start winning rewards.</p>
-          <button class="btn btn-gold btn-lg download-trigger" type="button">▶ Download APK</button>
+          <button class="btn btn-primary btn-lg download-trigger" type="button">▶ Download APK</button>
         </div>
         <div class="cta-right">
           <div class="cta-emblem">FH</div>
@@ -596,11 +339,12 @@
   <footer class="footer">
     <div class="container footer-grid">
       <div>
-        <a href="#home" class="brand">
-          <span class="brand-hex-mini">FH</span>
-          <span class="brand-text">FRAG <span class="gold-text">HEXA</span></span>
+        <a href="#home" class="brand light">
+          <span class="brand-hex">FH</span>
+          <span class="brand-text">Frag <span class="accent-grad-text">Hexa</span></span>
         </a>
         <p class="footer-desc">Frag Hexa is a Free Fire MAX tournament app with daily matches, transparent results and coin rewards.</p>
+        <a href="#contact" data-modal="contactModal" class="social-btn" aria-label="WhatsApp">💬</a>
       </div>
 
       <div>
@@ -631,7 +375,7 @@
           <li>🕒 Support: 08:00 am to 10:00 pm</li>
           <li>📍 India</li>
         </ul>
-        <button class="btn btn-outline-gold download-trigger" type="button">⬇ Download APK</button>
+        <button class="btn btn-dark-outline download-trigger" type="button">⬇ Download APK</button>
       </div>
     </div>
 
@@ -648,13 +392,13 @@
     <div class="modal-card">
       <button class="modal-close" type="button">✕</button>
       <div class="eyebrow">— Android APK</div>
-      <h3>Download <span class="gold-text">Frag Hexa</span></h3>
-      <p class="modal-sub">Version <strong>v1.0.0</strong> • Official Direct Android Package</p>
+      <h3>Download Frag Hexa</h3>
+      <p class="modal-sub">Version <strong>v1.0.0</strong> • Direct Android Package</p>
       <div class="qr-box">
         <img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=https://fraghexa.in" alt="Scan QR to Download Frag Hexa APK" />
         <small>Scan with your phone camera or tap below</small>
       </div>
-      <a href="#apk-download" class="btn btn-gold btn-block" id="directApkBtn">⬇ Start APK Download (v1.0.0)</a>
+      <a href="#apk-file" class="btn btn-primary btn-block" id="directApkBtn">⬇ Start APK Download (v1.0.0)</a>
       <p class="modal-note">If Android prompts "Install unknown apps", tap Settings → Allow from this source.</p>
     </div>
   </div>
