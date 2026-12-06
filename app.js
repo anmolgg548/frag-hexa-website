@@ -50,8 +50,8 @@ const modalContent = {
     eyebrow: '— Installation Guide',
     title: 'How To Install Frag Hexa APK',
     body: `
-      <p><strong>1. Download APK:</strong> Tap any "Download App" button on this website to save <code>FragHexa-v1.0.0.apk</code>.</p>
-      <p><strong>2. Allow Unknown Sources:</strong> Open the downloaded file. When Android asks for permission, tap <em>Settings → Allow from this source</em>.</p>
+      <p><strong>1. Download APK:</strong> Tap any "Download APP" button on this website to download <code>FragHexa-v1.0.0.apk</code>.</p>
+      <p><strong>2. Allow Unknown Sources:</strong> Open the downloaded file. When Android prompts for permission, tap <em>Settings → Allow from this source</em>.</p>
       <p><strong>3. Install & Login:</strong> Tap Install, open Frag Hexa, register your profile with your Free Fire UID, and join matches.</p>
     `
   },
@@ -59,7 +59,7 @@ const modalContent = {
     eyebrow: '— About Us',
     title: 'About Frag Hexa',
     body: `
-      <p>Frag Hexa is an independent competitive gaming platform built for Free Fire MAX players who want structured daily custom tournaments, transparent results, and instant wallet tracking.</p>
+      <p>Frag Hexa is an independent competitive esports platform built for Free Fire MAX players who want structured daily custom rooms, transparent results, and instant wallet tracking.</p>
       <p>Every match enforces strict fair-play rules and mandatory gameplay recording so genuine skill always wins.</p>
     `
   },
@@ -77,7 +77,7 @@ const modalContent = {
     body: `
       <p><strong>1. Fair Play:</strong> Hacks, third-party tools, teaming, or emulator bypasses result in immediate permanent bans and forfeiture of coins.</p>
       <p><strong>2. Screen Recording:</strong> Complete gameplay screen recording is compulsory for any dispute or hacker refund claim.</p>
-      <p><strong>3. Wallets:</strong> Deposit Coins are for match entry only; Win Coins (min 50) are eligible for withdrawal.</p>
+      <p><strong>3. Wallets:</strong> Deposit Coins are for match entry only; Win Coins (min 50) are eligible for UPI withdrawal.</p>
     `
   },
   contactModal: {
