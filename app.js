@@ -63,10 +63,50 @@ document.addEventListener('click', (e) => {
 
 applyGradientTheme(localStorage.getItem('fragHexaTheme') || 'emerald-cobalt');
 
-// Mobile Navigation Toggle
+// Mobile Menu Button Toggle (☰ <-> ✕)
 const mobileToggle = document.getElementById('mobileToggle');
 const navLinks = document.getElementById('navLinks');
-mobileToggle?.addEventListener('click', () => navLinks.classList.toggle('open'));
+mobileToggle?.addEventListener('click', () => {
+  const isOpen = navLinks.classList.toggle('open');
+  mobileToggle.textContent = isOpen ? '✕' : '☰';
+});
+
+// Close mobile drawer when a link is clicked
+navLinks?.querySelectorAll('a').forEach((link) => {
+  link.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    if (mobileToggle) mobileToggle.textContent = '☰';
+  });
+});
+
+// Mobile About Us Dropdown Accordion
+const aboutDropBtn = document.getElementById('aboutDropBtn');
+const aboutDropdown = document.getElementById('aboutDropdown');
+aboutDropBtn?.addEventListener('click', (e) => {
+  if (window.innerWidth <= 1024) {
+    e.preventDefault();
+    aboutDropdown?.classList.toggle('open');
+  }
+});
+
+// Scroll Fade-In / Slide-Up Reveal Observer
+const revealEls = document.querySelectorAll('.reveal');
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12 }
+  );
+  revealEls.forEach((el) => observer.observe(el));
+} else {
+  revealEls.forEach((el) => el.classList.add('visible'));
+}
 
 // Game Modes Carousel Controls
 const modesTrack = document.getElementById('modesTrack');
@@ -101,7 +141,11 @@ document.getElementById('scrollTop')?.addEventListener('click', () => {
 // Download Modal
 const downloadModal = document.getElementById('downloadModal');
 document.querySelectorAll('.download-trigger').forEach((btn) => {
-  btn.addEventListener('click', () => downloadModal.classList.add('open'));
+  btn.addEventListener('click', () => {
+    navLinks?.classList.remove('open');
+    if (mobileToggle) mobileToggle.textContent = '☰';
+    downloadModal.classList.add('open');
+  });
 });
 
 // App Preview iPhone 18 Full-Size Lightbox
