@@ -11,11 +11,14 @@
 </head>
 <body>
 
-  <!-- NAVBAR -->
+  <!-- SINGLE-LINE TOP NAVBAR -->
   <header class="navbar">
     <div class="container nav-inner">
       <a href="index.html" class="brand">
-        <span class="brand-hex">FH</span>
+        <div class="brand-logo-wrap">
+          <img src="logo.png" alt="Frag Hexa Logo" class="brand-logo" onerror="this.parentElement.classList.add('no-img')" />
+          <span class="brand-hex-fallback">FH</span>
+        </div>
         <span class="brand-text">Frag <span class="accent-grad-text">Hexa</span></span>
       </a>
 
@@ -57,9 +60,9 @@
     </div>
   </header>
 
-  <!-- HERO -->
+  <!-- HERO WITH TEXTURED PANEL & 2 STRAIGHT IPHONE 18 FRAMES -->
   <section class="hero" id="home">
-    <div class="hero-slant"></div>
+    <div class="hero-texture-panel"></div>
     <div class="container hero-grid">
       <div class="hero-content">
         <div class="pill-badge"><span>⚡</span> Skill-based eSports tournaments</div>
@@ -79,48 +82,59 @@
       </div>
 
       <div class="hero-visual">
-        <div class="float-chip chip-top">
-          <div class="chip-ico dark">🏆</div>
-          <div><strong>Daily Matches</strong><small>Free Fire MAX</small></div>
-        </div>
-
-        <div class="phone-stack">
-          <div class="phone-card phone-back">
-            <div class="phone-ui">
-              <div class="p-head"><span>@frag_player</span><span class="p-tag">LVL 4</span></div>
-              <div class="p-box">
-                <small>TOTAL BALANCE</small>
-                <div class="p-bal">⬡ 250.00 <small>Coins</small></div>
-                <div class="p-row"><span>Deposit: 100</span><span class="p-accent">Win: 150</span></div>
-                <div class="p-btn">Add Coins</div>
+        <div class="iphone-duo">
+          <!-- iPhone 18 #1: App Home Screen -->
+          <div class="iphone18">
+            <div class="iphone18-screen">
+              <div class="iphone18-island"></div>
+              <img src="screen-home.png" alt="Frag Hexa Home Screen" class="iphone18-img" onerror="this.parentElement.classList.add('no-img')" />
+              <div class="iphone18-fallback">
+                <div class="fb-head"><span>FRAG HEXA</span><span class="fb-pill">LIVE</span></div>
+                <div class="fb-card"><small>WELCOME BONUS</small><div class="fb-val fb-accent">+25% Extra</div></div>
+                <div class="fb-grid">
+                  <div class="fb-cell"><small>1 open</small><b>CS 1VS1</b></div>
+                  <div class="fb-cell"><small>12 open</small><b>CS HEAD</b></div>
+                  <div class="fb-cell"><small>8 open</small><b>LW 1VS1</b></div>
+                  <div class="fb-cell"><small>19 open</small><b>LW HEAD</b></div>
+                </div>
+                <div class="fb-btn">Join Match</div>
               </div>
-              <div class="p-sub">Recent activity</div>
-              <div class="p-row"><span>Match Reward</span><span class="p-accent">+26</span></div>
-              <div class="p-row"><span>CS 1vs1 Entry</span><span class="muted">-15</span></div>
+              <div class="iphone18-homebar"></div>
             </div>
           </div>
 
-          <div class="phone-card phone-front">
-            <div class="phone-ui">
-              <div class="p-head"><span>FRAG HEXA</span><span class="p-tag live">LIVE</span></div>
-              <div class="p-banner">25% Extra Bonus on First Deposit</div>
-              <div class="p-sub">GAME MODES</div>
-              <div class="p-grid">
-                <div class="p-cell"><small>1 open</small><b>CS 1VS1</b></div>
-                <div class="p-cell"><small>12 open</small><b>CS HEAD</b></div>
-                <div class="p-cell"><small>8 open</small><b>LW 1VS1</b></div>
-                <div class="p-cell"><small>19 open</small><b>LW HEAD</b></div>
-                <div class="p-cell"><small>5 open</small><b>PER KILL</b></div>
-                <div class="p-cell"><small>2 open</small><b>FREE</b></div>
+          <!-- iPhone 18 #2: App Wallet Screen -->
+          <div class="iphone18">
+            <div class="iphone18-screen">
+              <div class="iphone18-island"></div>
+              <img src="screen-wallet.png" alt="Frag Hexa Wallet Screen" class="iphone18-img" onerror="this.parentElement.classList.add('no-img')" />
+              <div class="iphone18-fallback">
+                <div class="fb-head"><span>MY WALLET</span><span class="fb-pill">LVL 4</span></div>
+                <div class="fb-card">
+                  <small>TOTAL BALANCE</small>
+                  <div class="fb-val">⬡ 250.00</div>
+                  <div class="fb-row"><span>Deposit: 100</span><span class="fb-accent">Win: 150</span></div>
+                </div>
+                <div class="fb-card">
+                  <div class="fb-row"><span>Match Reward</span><span class="fb-accent">+26</span></div>
+                  <div class="fb-row"><span>CS 1vs1 Entry</span><span>-15</span></div>
+                </div>
+                <div class="fb-btn">Withdraw UPI</div>
               </div>
-              <div class="p-nav"><span class="active">Home</span><span>Matches</span><span>Rank</span><span>Wallet</span></div>
+              <div class="iphone18-homebar"></div>
             </div>
           </div>
         </div>
 
-        <div class="float-chip chip-bottom">
-          <div class="chip-ico grad">💳</div>
-          <div><strong>Win Coins</strong><small>Withdraw or redeem</small></div>
+        <div class="hero-badges-row">
+          <div class="float-chip">
+            <div class="chip-ico dark">🏆</div>
+            <div><strong>Daily Matches</strong><small>Free Fire MAX</small></div>
+          </div>
+          <div class="float-chip">
+            <div class="chip-ico grad">💳</div>
+            <div><strong>Win Coins</strong><small>Instant UPI Payouts</small></div>
+          </div>
         </div>
       </div>
     </div>
@@ -133,7 +147,7 @@
         <div class="trust-item"><div class="trust-ico">⚡</div><div><strong>Instant wallet</strong><span>Coins ready to play</span></div></div>
         <div class="trust-item"><div class="trust-ico">💳</div><div><strong>UPI payouts</strong><span>Withdraw Win Coins</span></div></div>
         <div class="trust-item"><div class="trust-ico">🛡</div><div><strong>Fair play</strong><span>Transparent results</span></div></div>
-        <div class="trust-item"><div class="trust-ico">🕒</div><div><strong>Real support</strong><span>Telegram & email</span></div></div>
+        <div class="trust-item"><div class="trust-ico">🕒</div><div><strong>Real support</strong><span>Telegram & Gmail</span></div></div>
       </div>
 
       <div class="dark-stats-bar">
@@ -188,7 +202,7 @@
     </div>
   </section>
 
-  <!-- WALLET SHOWCASE -->
+  <!-- WALLET SHOWCASE WITH TEXTURED BACKDROP & STRAIGHT IPHONE 18s -->
   <section class="section">
     <div class="container wallet-grid">
       <div>
@@ -206,15 +220,41 @@
       </div>
 
       <div class="wallet-visual">
-        <div class="wallet-backdrop"></div>
         <div class="wallet-phones">
-          <div class="phone-card mini">
-            <div class="p-head"><span>← Add Coins</span><span class="p-tag live">₹1 = 1 Coin</span></div>
-            <div class="p-box"><small>ENTER AMOUNT</small><div class="p-bal">₹ 100</div><div class="p-row"><span>Bonus</span><span class="p-accent">+25% Extra</span></div><div class="p-btn">Pay Now</div></div>
+          <!-- iPhone 18 #3: Add Coins Screen -->
+          <div class="iphone18 mini">
+            <div class="iphone18-screen">
+              <div class="iphone18-island"></div>
+              <img src="screen-addcoins.png" alt="Add Coins Screen" class="iphone18-img" onerror="this.parentElement.classList.add('no-img')" />
+              <div class="iphone18-fallback">
+                <div class="fb-head"><span>← Add Coins</span><span class="fb-pill">₹1 = 1 Coin</span></div>
+                <div class="fb-card">
+                  <small>ENTER AMOUNT</small>
+                  <div class="fb-val">₹ 100</div>
+                  <div class="fb-row"><span>Bonus</span><span class="fb-accent">+25% Extra</span></div>
+                </div>
+                <div class="fb-btn">Pay Now</div>
+              </div>
+              <div class="iphone18-homebar"></div>
+            </div>
           </div>
-          <div class="phone-card mini offset">
-            <div class="p-head"><span>← Withdraw</span><span class="p-tag">Min 50</span></div>
-            <div class="p-box"><small>AVAILABLE TO WITHDRAW</small><div class="p-bal p-accent">⬡ 180.00</div><div class="p-row"><span>Payout</span><span>UPI Instant</span></div><div class="p-btn">Withdraw</div></div>
+
+          <!-- iPhone 18 #4: Withdraw Screen -->
+          <div class="iphone18 mini">
+            <div class="iphone18-screen">
+              <div class="iphone18-island"></div>
+              <img src="screen-withdraw.png" alt="Withdraw Screen" class="iphone18-img" onerror="this.parentElement.classList.add('no-img')" />
+              <div class="iphone18-fallback">
+                <div class="fb-head"><span>← Withdraw</span><span class="fb-pill">Min 50</span></div>
+                <div class="fb-card">
+                  <small>AVAILABLE TO WITHDRAW</small>
+                  <div class="fb-val fb-accent">⬡ 180.00</div>
+                  <div class="fb-row"><span>Payout</span><span>UPI Instant</span></div>
+                </div>
+                <div class="fb-btn">Withdraw</div>
+              </div>
+              <div class="iphone18-homebar"></div>
+            </div>
           </div>
         </div>
       </div>
@@ -237,32 +277,96 @@
     </div>
   </section>
 
-  <!-- APP PREVIEW -->
+  <!-- APP PREVIEW (5 STRAIGHT IPHONE 18 FRAMES) -->
   <section class="section">
     <div class="container">
       <div class="eyebrow">— App Preview</div>
       <h2 class="section-title">A look inside the app</h2>
-      <p class="section-sub">Clean, fast and made for mobile — tap any screen to view it full size.</p>
+      <p class="section-sub">Clean, fast and made for mobile — tap any iPhone 18 screen to view it full size.</p>
 
       <div class="preview-grid">
-        <div class="preview-item" data-title="Home — Game modes & daily streak" data-desc="Browse CS 1vs1, LW Head, Per Kill, and Free matches with live slot counts.">
-          <div class="preview-frame"><div class="pf-top">FRAG HEXA • HOME</div><div class="pf-card">25% Extra Bonus</div><div class="pf-grid"><span>CS 1VS1</span><span>CS HEAD</span><span>LW 1VS1</span><span>LW HEAD</span></div></div>
+        <div class="preview-item" data-img="screen-home.png" data-title="Home — Game modes & daily streak" data-desc="Browse CS 1vs1, LW Head, Per Kill, and Free matches with live slot counts.">
+          <div class="iphone18 preview-phone">
+            <div class="iphone18-screen">
+              <div class="iphone18-island"></div>
+              <img src="screen-home.png" alt="Home Screen" class="iphone18-img" onerror="this.parentElement.classList.add('no-img')" />
+              <div class="iphone18-fallback">
+                <div class="fb-head"><span>HOME</span><span class="fb-pill">LIVE</span></div>
+                <div class="fb-grid">
+                  <div class="fb-cell"><b>CS 1VS1</b></div>
+                  <div class="fb-cell"><b>CS HEAD</b></div>
+                  <div class="fb-cell"><b>LW 1VS1</b></div>
+                  <div class="fb-cell"><b>PER KILL</b></div>
+                </div>
+                <div class="fb-btn">Browse</div>
+              </div>
+              <div class="iphone18-homebar"></div>
+            </div>
+          </div>
           <h4>Home</h4><p>Game modes & daily streak</p>
         </div>
-        <div class="preview-item active" data-title="Wallet — Balance & recent activity" data-desc="Separate Deposit Coins and Win Coins with complete transaction history.">
-          <div class="preview-frame"><div class="pf-top">TOTAL BALANCE</div><div class="pf-big p-accent">⬡ 80.00</div><div class="pf-card">Deposit: 30 | Win: 50</div><div class="pf-btn">Add Coins</div></div>
+
+        <div class="preview-item active" data-img="screen-wallet.png" data-title="Wallet — Balance & recent activity" data-desc="Separate Deposit Coins and Win Coins with complete transaction history.">
+          <div class="iphone18 preview-phone">
+            <div class="iphone18-screen">
+              <div class="iphone18-island"></div>
+              <img src="screen-wallet.png" alt="Wallet Screen" class="iphone18-img" onerror="this.parentElement.classList.add('no-img')" />
+              <div class="iphone18-fallback">
+                <div class="fb-head"><span>WALLET</span></div>
+                <div class="fb-card"><small>BALANCE</small><div class="fb-val fb-accent">⬡ 80.00</div></div>
+                <div class="fb-btn">Add Coins</div>
+              </div>
+              <div class="iphone18-homebar"></div>
+            </div>
+          </div>
           <h4>Wallet</h4><p>Balance & recent activity</p>
         </div>
-        <div class="preview-item" data-title="Add Coins — Quick UPI top-up" data-desc="Add coins starting from ₹10 via UPI with instant server verification.">
-          <div class="preview-frame"><div class="pf-top">ADD COINS</div><div class="pf-big">₹ 50</div><div class="pf-card">UPI Payment • Instant</div><div class="pf-btn">Pay Now</div></div>
+
+        <div class="preview-item" data-img="screen-addcoins.png" data-title="Add Coins — Quick UPI top-up" data-desc="Add coins starting from ₹10 via UPI with instant server verification.">
+          <div class="iphone18 preview-phone">
+            <div class="iphone18-screen">
+              <div class="iphone18-island"></div>
+              <img src="screen-addcoins.png" alt="Add Coins Screen" class="iphone18-img" onerror="this.parentElement.classList.add('no-img')" />
+              <div class="iphone18-fallback">
+                <div class="fb-head"><span>ADD COINS</span></div>
+                <div class="fb-card"><small>UPI TOP-UP</small><div class="fb-val">₹ 50</div></div>
+                <div class="fb-btn">Pay Now</div>
+              </div>
+              <div class="iphone18-homebar"></div>
+            </div>
+          </div>
           <h4>Add Coins</h4><p>Quick UPI top-up</p>
         </div>
-        <div class="preview-item" data-title="Withdraw — Payouts & redeem codes" data-desc="Withdraw Win Coins (min 50) directly to UPI or redeem gift cards.">
-          <div class="preview-frame"><div class="pf-top">WITHDRAW</div><div class="pf-big p-accent">50 Coins</div><div class="pf-card">UPI ID / Gift Card</div><div class="pf-btn">Withdraw</div></div>
+
+        <div class="preview-item" data-img="screen-withdraw.png" data-title="Withdraw — Payouts & redeem codes" data-desc="Withdraw Win Coins (min 50) directly to UPI or redeem gift cards.">
+          <div class="iphone18 preview-phone">
+            <div class="iphone18-screen">
+              <div class="iphone18-island"></div>
+              <img src="screen-withdraw.png" alt="Withdraw Screen" class="iphone18-img" onerror="this.parentElement.classList.add('no-img')" />
+              <div class="iphone18-fallback">
+                <div class="fb-head"><span>WITHDRAW</span></div>
+                <div class="fb-card"><small>MIN 50</small><div class="fb-val fb-accent">50 Coins</div></div>
+                <div class="fb-btn">Withdraw</div>
+              </div>
+              <div class="iphone18-homebar"></div>
+            </div>
+          </div>
           <h4>Withdraw</h4><p>Payouts & redeem codes</p>
         </div>
-        <div class="preview-item" data-title="Support — Help center" data-desc="Copy your User ID in one tap and connect via Telegram or Email (8 AM – 10 PM).">
-          <div class="preview-frame"><div class="pf-top">HELP CENTER</div><div class="pf-card">08:00 AM – 10:00 PM</div><div class="pf-card">Telegram & Email</div><div class="pf-btn">Copy User ID</div></div>
+
+        <div class="preview-item" data-img="screen-support.png" data-title="Support — Help center" data-desc="Copy your User ID in one tap and connect via Telegram or Gmail (8 AM – 10 PM).">
+          <div class="iphone18 preview-phone">
+            <div class="iphone18-screen">
+              <div class="iphone18-island"></div>
+              <img src="screen-support.png" alt="Support Screen" class="iphone18-img" onerror="this.parentElement.classList.add('no-img')" />
+              <div class="iphone18-fallback">
+                <div class="fb-head"><span>SUPPORT</span></div>
+                <div class="fb-card"><small>HELP DESK</small><div class="fb-val" style="font-size:16px;">8 AM – 10 PM</div></div>
+                <div class="fb-btn">Telegram</div>
+              </div>
+              <div class="iphone18-homebar"></div>
+            </div>
+          </div>
           <h4>Support</h4><p>Help center</p>
         </div>
       </div>
@@ -298,24 +402,34 @@
         </div>
         <div class="faq-item">
           <button class="faq-q" type="button"><span>I need help – who do I contact?</span><span class="faq-arrow">⌄</span></button>
-          <div class="faq-a">Reach our support team between 08:00 AM and 10:00 PM via Telegram or email at support@fraghexa.in.</div>
+          <div class="faq-a">Reach our customer support between 08:00 AM and 10:00 PM on Telegram (<a href="https://t.me/FRAGHEXASUPPORT" target="_blank" rel="noopener" style="color:var(--c1)">@FRAGHEXASUPPORT</a>) or email at <strong>fraghexa@gmail.com</strong>.</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- COMMUNITY -->
+  <!-- COMMUNITY (WHATSAPP CHANNEL & TELEGRAM SUPPORT) -->
   <section class="section">
     <div class="container">
-      <div class="eyebrow">— Community</div>
+      <div class="eyebrow">— Community & Support</div>
       <h2 class="section-title">Join the Frag Hexa family</h2>
-      <a href="contact.html" class="community-card">
-        <div class="comm-ico">💬</div>
-        <div>
-          <strong>WhatsApp</strong>
-          <span>Join our channel for instant match alerts & offers</span>
-        </div>
-      </a>
+      <div class="community-grid">
+        <a href="https://whatsapp.com/channel/0029Vb9mI6UKbYMNkRVDpW0i" target="_blank" rel="noopener" class="community-card">
+          <div class="comm-ico">💬</div>
+          <div>
+            <strong>Official WhatsApp Channel</strong>
+            <span>Join for instant match alerts, room announcements & offers</span>
+          </div>
+        </a>
+
+        <a href="https://t.me/FRAGHEXASUPPORT" target="_blank" rel="noopener" class="community-card">
+          <div class="comm-ico">✈️</div>
+          <div>
+            <strong>Customer Support (Telegram)</strong>
+            <span>Chat directly with @FRAGHEXASUPPORT (08:00 AM – 10:00 PM)</span>
+          </div>
+        </a>
+      </div>
     </div>
   </section>
 
@@ -329,7 +443,9 @@
           <button class="btn btn-primary btn-lg download-trigger" type="button">▶ Download APK</button>
         </div>
         <div class="cta-right">
-          <div class="cta-emblem">FH</div>
+          <div class="cta-emblem">
+            <img src="logo.png" alt="Frag Hexa" onerror="this.remove()" />
+          </div>
         </div>
       </div>
     </div>
@@ -339,12 +455,18 @@
   <footer class="footer">
     <div class="container footer-grid">
       <div>
-        <a href="index.html" class="brand light">
-          <span class="brand-hex">FH</span>
+        <a href="index.html" class="brand">
+          <div class="brand-logo-wrap">
+            <img src="logo.png" alt="Frag Hexa Logo" class="brand-logo" onerror="this.parentElement.classList.add('no-img')" />
+            <span class="brand-hex-fallback">FH</span>
+          </div>
           <span class="brand-text">Frag <span class="accent-grad-text">Hexa</span></span>
         </a>
         <p class="footer-desc">Frag Hexa is a Free Fire MAX tournament app with daily matches, transparent results and coin rewards.</p>
-        <a href="contact.html" class="social-btn" aria-label="WhatsApp">💬</a>
+        <div class="social-row">
+          <a href="https://whatsapp.com/channel/0029Vb9mI6UKbYMNkRVDpW0i" target="_blank" rel="noopener" class="social-btn" title="WhatsApp Channel">💬</a>
+          <a href="https://t.me/FRAGHEXASUPPORT" target="_blank" rel="noopener" class="social-btn" title="Telegram Support">✈️</a>
+        </div>
       </div>
 
       <div>
@@ -371,7 +493,8 @@
       <div>
         <h4>Get in touch</h4>
         <ul class="contact-list">
-          <li>✉ support@fraghexa.in</li>
+          <li>✉ <a href="mailto:fraghexa@gmail.com">fraghexa@gmail.com</a></li>
+          <li>✈️ <a href="https://t.me/FRAGHEXASUPPORT" target="_blank" rel="noopener">@FRAGHEXASUPPORT</a></li>
           <li>🕒 Support: 08:00 am to 10:00 pm</li>
           <li>📍 India</li>
         </ul>
@@ -403,12 +526,12 @@
     </div>
   </div>
 
-  <!-- APP PREVIEW LIGHTBOX MODAL -->
+  <!-- APP PREVIEW IPHONE 18 LIGHTBOX MODAL -->
   <div class="modal" id="infoModal">
     <div class="modal-card">
       <button class="modal-close" type="button">✕</button>
-      <div class="eyebrow" id="infoEyebrow">— Frag Hexa</div>
-      <h3 id="infoTitle">Title</h3>
+      <div class="eyebrow" id="infoEyebrow">— App Screen Preview</div>
+      <h3 id="infoTitle">Screen Preview</h3>
       <div class="modal-body" id="infoBody"></div>
     </div>
   </div>
