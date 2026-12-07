@@ -63,7 +63,7 @@ document.addEventListener('click', (e) => {
 
 applyGradientTheme(localStorage.getItem('fragHexaTheme') || 'emerald-cobalt');
 
-// Mobile Menu Button Toggle (☰ <-> ✕)
+// Mobile Menu Button Toggle
 const mobileToggle = document.getElementById('mobileToggle');
 const navLinks = document.getElementById('navLinks');
 mobileToggle?.addEventListener('click', () => {
@@ -71,7 +71,6 @@ mobileToggle?.addEventListener('click', () => {
   mobileToggle.textContent = isOpen ? '✕' : '☰';
 });
 
-// Close mobile drawer when a link is clicked
 navLinks?.querySelectorAll('a').forEach((link) => {
   link.addEventListener('click', () => {
     navLinks.classList.remove('open');
