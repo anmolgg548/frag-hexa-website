@@ -11,12 +11,17 @@
 </head>
 <body>
 
+  <!-- NAVBAR -->
   <header class="navbar">
     <div class="container nav-inner">
       <a href="index.html" class="brand">
-        <span class="brand-hex">FH</span>
+        <div class="brand-logo-wrap">
+          <img src="logo.png" alt="Frag Hexa Logo" class="brand-logo" onerror="this.parentElement.classList.add('no-img')" />
+          <span class="brand-hex-fallback">FH</span>
+        </div>
         <span class="brand-text">Frag <span class="accent-grad-text">Hexa</span></span>
       </a>
+
       <nav class="nav-links" id="navLinks">
         <a href="index.html" class="nav-link">Home</a>
         <a href="index.html#modes" class="nav-link">Game Modes</a>
@@ -24,26 +29,34 @@
         <a href="index.html#how-it-works" class="nav-link">How It Works</a>
         <a href="index.html#faq" class="nav-link">FAQ</a>
         <a href="how-to-install.html" class="nav-link active">How To Install</a>
-        <div class="nav-dropdown">
-          <button class="nav-link dropdown-btn" type="button">About Us ▾</button>
+        <div class="nav-dropdown" id="aboutDropdown">
+          <button class="nav-link dropdown-btn" id="aboutDropBtn" type="button">About Us ▾</button>
           <div class="dropdown-menu">
             <a href="about.html">About Frag Hexa</a>
             <a href="privacy-policy.html">Privacy Policy</a>
-            <a href="terms-and-conditions.html">Terms & Conditions</a>
+            <a href="terms-and-conditions.html">Terms &amp; Conditions</a>
           </div>
         </div>
         <a href="contact.html" class="nav-link">Contact Us</a>
+        <button class="btn btn-primary btn-lg mobile-drawer-cta download-trigger" type="button">Download APK</button>
       </nav>
+
       <div class="nav-actions">
         <div class="theme-picker-wrap">
-          <button class="theme-btn" id="themeToggleBtn" type="button"><span class="theme-dot"></span> Theme</button>
+          <button class="theme-btn" id="themeToggleBtn" type="button" title="Change Gradient Theme">
+            <span class="theme-dot"></span> Theme
+          </button>
           <div class="theme-popover" id="themePopover">
-            <div class="tp-head"><strong>Select Gradient Theme</strong><span>12 Presets</span></div>
+            <div class="tp-head">
+              <strong>Select Gradient Theme</strong>
+              <span>12 Presets</span>
+            </div>
             <div class="theme-grid" id="themeGrid"></div>
           </div>
         </div>
-        <button class="btn btn-primary download-trigger" type="button">⬇ Download App</button>
-        <button class="mobile-toggle" id="mobileToggle" type="button">☰</button>
+
+        <button class="btn btn-primary desktop-dl-btn download-trigger" type="button">Download App</button>
+        <button class="mobile-toggle" id="mobileToggle" type="button" aria-label="Toggle Menu">☰</button>
       </div>
     </div>
   </header>
@@ -76,7 +89,7 @@
         </div>
         <div class="install-step-card">
           <span class="step-badge">STEP 4</span>
-          <h3>Install, Sign Up & Play</h3>
+          <h3>Install, Sign Up &amp; Play</h3>
           <p>Tap <strong>Install</strong>, open Frag Hexa, register using your email and Free Fire MAX UID, and join your first match.</p>
         </div>
       </div>
@@ -89,18 +102,36 @@
           <li><strong>Always Use Official Link:</strong> Only download the APK from <code>fraghexa.in</code> to avoid modified or outdated files.</li>
         </ul>
         <div style="margin-top: 22px;">
-          <button class="btn btn-primary btn-lg download-trigger" type="button">▶ Download Frag Hexa APK (v1.0.0)</button>
+          <button class="btn btn-primary btn-lg download-trigger" type="button">Download Frag Hexa APK (v1.0.0)</button>
         </div>
       </div>
     </div>
   </section>
 
+  <!-- ZERO-EMOJI FOOTER -->
   <footer class="footer">
     <div class="container footer-grid">
       <div>
-        <a href="index.html" class="brand light"><span class="brand-hex">FH</span><span class="brand-text">Frag <span class="accent-grad-text">Hexa</span></span></a>
+        <a href="index.html" class="brand">
+          <div class="brand-logo-wrap">
+            <img src="logo.png" alt="Frag Hexa Logo" class="brand-logo" onerror="this.parentElement.classList.add('no-img')" />
+            <span class="brand-hex-fallback">FH</span>
+          </div>
+          <span class="brand-text">Frag <span class="accent-grad-text">Hexa</span></span>
+        </a>
         <p class="footer-desc">Frag Hexa is a Free Fire MAX tournament app with daily matches, transparent results and coin rewards.</p>
+        <div class="social-row">
+          <a href="https://whatsapp.com/channel/0029Vb9mI6UKbYMNkRVDpW0i" target="_blank" rel="noopener" class="social-btn" title="WhatsApp Channel">
+            <img src="icon-whatsapp.png" alt="WhatsApp" class="custom-icon sm" onerror="this.parentElement.classList.add('icon-empty')" />
+            <span class="icon-fallback-shape"></span>
+          </a>
+          <a href="https://t.me/FRAGHEXASUPPORT" target="_blank" rel="noopener" class="social-btn" title="Telegram Support">
+            <img src="icon-telegram.png" alt="Telegram" class="custom-icon sm" onerror="this.parentElement.classList.add('icon-empty')" />
+            <span class="icon-fallback-shape"></span>
+          </a>
+        </div>
       </div>
+
       <div>
         <h4>Explore</h4>
         <ul>
@@ -110,31 +141,49 @@
           <li><a href="index.html#faq">FAQ</a></li>
         </ul>
       </div>
+
       <div>
         <h4>Company</h4>
         <ul>
           <li><a href="how-to-install.html">How To Install</a></li>
           <li><a href="about.html">About Us</a></li>
           <li><a href="privacy-policy.html">Privacy Policy</a></li>
-          <li><a href="terms-and-conditions.html">Terms & Conditions</a></li>
+          <li><a href="terms-and-conditions.html">Terms &amp; Conditions</a></li>
           <li><a href="contact.html">Contact Us</a></li>
         </ul>
       </div>
+
       <div>
         <h4>Get in touch</h4>
         <ul class="contact-list">
-          <li>✉ fraghexa@gmail.com</li>
-          <li>🕒 Support: 08:00 am to 10:00 pm</li>
-          <li>📍 India</li>
+          <li>
+            <img src="icon-email.png" alt="" class="custom-icon sm" onerror="this.style.display='none'" />
+            <a href="mailto:fraghexa@gmail.com">fraghexa@gmail.com</a>
+          </li>
+          <li>
+            <img src="icon-telegram.png" alt="" class="custom-icon sm" onerror="this.style.display='none'" />
+            <a href="https://t.me/FRAGHEXASUPPORT" target="_blank" rel="noopener">@FRAGHEXASUPPORT</a>
+          </li>
+          <li>
+            <img src="icon-clock.png" alt="" class="custom-icon sm" onerror="this.style.display='none'" />
+            <span>Support: 08:00 am to 10:00 pm</span>
+          </li>
+          <li>
+            <img src="icon-location.png" alt="" class="custom-icon sm" onerror="this.style.display='none'" />
+            <span>India</span>
+          </li>
         </ul>
-        <button class="btn btn-dark-outline download-trigger" type="button">⬇ Download APK</button>
+        <button class="btn btn-dark-outline download-trigger" type="button">Download APK</button>
       </div>
     </div>
+
     <div class="container footer-bottom">
       <span>Copyright © 2026 Frag Hexa. All rights reserved.</span>
-      <p>Frag Hexa is an independent tournament platform and is not affiliated with, endorsed by or sponsored by Garena. Free Fire and Free Fire MAX are trademarks of their respective owners.</p>
+      <p>Frag Hexa is an independent tournament platform and is not affiliated with, endorsed by or sponsored by Garena. Free Fire and Free Fire MAX are trademarks of their respective owners. Please play responsibly.</p>
     </div>
   </footer>
+
+  <button class="scroll-top" id="scrollTop" type="button" aria-label="Back to top">↑</button>
 
   <div class="modal" id="downloadModal">
     <div class="modal-card">
@@ -146,7 +195,8 @@
         <img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=https://fraghexa.in" alt="Scan QR" />
         <small>Scan with your phone camera or tap below</small>
       </div>
-      <a href="#apk-file" class="btn btn-primary btn-block" id="directApkBtn">⬇ Start APK Download (v1.0.0)</a>
+      <a href="#apk-file" class="btn btn-primary btn-block" id="directApkBtn">Start APK Download (v1.0.0)</a>
+      <p class="modal-note">If Android prompts "Install unknown apps", tap Settings → Allow from this source.</p>
     </div>
   </div>
 
