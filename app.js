@@ -88,21 +88,40 @@ aboutDropBtn?.addEventListener('click', (e) => {
   }
 });
 
+// Async image decoding for zero scroll stutter
+document.querySelectorAll('img').forEach((img) => {
+  img.decoding = 'async';
+});
+
 // Scroll Fade-In / Slide-Up Reveal Observer
 const revealEls = document.querySelectorAll('.reveal');
 if ('IntersectionObserver' in window) {
-  const observer = new IntersectionObserver(
+  const revealObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
+          revealObserver.unobserve(entry.target);
         }
       });
     },
-    { threshold: 0.12 }
+    { threshold: 0.08 }
   );
-  revealEls.forEach((el) => observer.observe(el));
+  revealEls.forEach((el) => revealObserver.observe(el));
+
+  // 120FPS Optimization: Pause gradient animations on offscreen elements
+  const animTargets = document.querySelectorAll(
+    '.vivid-texture, .hero-title, .section-title, .feature-card h3, .mode-card h3, .step-item h3, .preview-item h4, .faq-q span:first-child, .family-credit, .cta-left h2, .footer h4, .stat-num'
+  );
+  const animObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        entry.target.classList.toggle('anim-paused', !entry.isIntersecting);
+      });
+    },
+    { rootMargin: '120px 0px' }
+  );
+  animTargets.forEach((el) => animObserver.observe(el));
 } else {
   revealEls.forEach((el) => el.classList.add('visible'));
 }
