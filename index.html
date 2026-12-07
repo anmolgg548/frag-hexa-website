@@ -11,7 +11,7 @@
 </head>
 <body>
 
-  <!-- NAVBAR WITH MOBILE MENU BUTTON -->
+  <!-- SINGLE-LINE TOP NAVBAR -->
   <header class="navbar">
     <div class="container nav-inner">
       <a href="index.html" class="brand">
@@ -189,10 +189,10 @@
       </div>
 
       <div class="dark-stats-bar reveal">
-        <div class="stat-box"><div class="stat-num" id="statPlayers">N/A</div><div class="stat-label">Registered players</div></div>
-        <div class="stat-box"><div class="stat-num" id="statMatches">N/A</div><div class="stat-label">Matches completed</div></div>
-        <div class="stat-box"><div class="stat-num" id="statModes">N/A</div><div class="stat-label">Game modes live</div></div>
-        <div class="stat-box"><div class="stat-num">N/A</div><div class="stat-label">New tournaments</div></div>
+        <div class="stat-box"><div class="stat-num" id="statPlayers">472</div><div class="stat-label">Registered players</div></div>
+        <div class="stat-box"><div class="stat-num" id="statMatches">60</div><div class="stat-label">Matches completed</div></div>
+        <div class="stat-box"><div class="stat-num" id="statModes">12</div><div class="stat-label">Game modes live</div></div>
+        <div class="stat-box"><div class="stat-num">Daily</div><div class="stat-label">New tournaments</div></div>
       </div>
     </div>
   </section>
@@ -529,7 +529,7 @@
     </div>
   </section>
 
-  <!-- COMMUNITY -->
+  <!-- COMMUNITY & TEAM CREDIT -->
   <section class="section">
     <div class="container">
       <div class="reveal">
@@ -658,3 +658,35 @@
       <p>Frag Hexa is an independent tournament platform and is not affiliated with, endorsed by or sponsored by Garena. Free Fire and Free Fire MAX are trademarks of their respective owners. Please play responsibly.</p>
     </div>
   </footer>
+
+  <button class="scroll-top" id="scrollTop" type="button" aria-label="Back to top">↑</button>
+
+  <!-- APK DOWNLOAD MODAL -->
+  <div class="modal" id="downloadModal">
+    <div class="modal-card">
+      <button class="modal-close" type="button">✕</button>
+      <div class="eyebrow">— Android APK</div>
+      <h3>Download Frag Hexa</h3>
+      <p class="modal-sub">Version <strong>v1.0.0</strong> • Direct Android Package</p>
+      <div class="qr-box">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=https://fraghexa.in" alt="Scan QR to Download Frag Hexa APK" />
+        <small>Scan with your phone camera or tap below</small>
+      </div>
+      <a href="#apk-file" class="btn btn-primary btn-block" id="directApkBtn">Start APK Download (v1.0.0)</a>
+      <p class="modal-note">If Android prompts "Install unknown apps", tap Settings → Allow from this source.</p>
+    </div>
+  </div>
+
+  <!-- APP PREVIEW IPHONE 18 LIGHTBOX MODAL -->
+  <div class="modal" id="infoModal">
+    <div class="modal-card">
+      <button class="modal-close" type="button">✕</button>
+      <div class="eyebrow" id="infoEyebrow">— App Screen Preview</div>
+      <h3 id="infoTitle">Screen Preview</h3>
+      <div class="modal-body" id="infoBody"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
