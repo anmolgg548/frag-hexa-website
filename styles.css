@@ -350,7 +350,7 @@ img { max-width: 100%; display: block; }
 .faq-a { display: none; padding: 0 22px 18px; font-size: 14.5px; color: var(--text-muted); }
 .faq-item.open .faq-a { display: block; }
 
-/* COMMUNITY & BOTTOM CTA */
+/* COMMUNITY & TEAM CREDIT */
 .community-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
 .community-card { display: flex; align-items: center; gap: 16px; background: var(--card-dark); border: 1px solid var(--border-dark); border-radius: 16px; padding: 20px 24px; text-decoration: none; color: #FFFFFF; transition: 0.2s; }
 .community-card:hover { border-color: var(--c1); transform: translateY(-2px); }
@@ -358,6 +358,21 @@ img { max-width: 100%; display: block; }
 .community-card strong { display: block; font-size: 19px; font-family: 'Barlow Condensed', sans-serif; color: #FFFFFF; }
 .community-card span { font-size: 13.5px; color: var(--text-muted); }
 
+.family-credit {
+  margin-top: 34px;
+  text-align: center;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(24px, 3.6vw, 38px);
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.15;
+  background: var(--grad);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* BOTTOM CTA */
 .cta-section { padding-bottom: 70px; background: #000000; }
 .cta-banner { background: var(--card-dark); border: 1px solid var(--border-dark); border-radius: 20px; overflow: hidden; display: grid; grid-template-columns: 1.3fr 0.7fr; align-items: center; }
 .cta-left { padding: 44px; color: #FFFFFF; }
@@ -502,19 +517,4 @@ img { max-width: 100%; display: block; }
   .cta-left { padding: 28px 24px; }
   .footer-grid { grid-template-columns: 1fr; }
   .footer-bottom { flex-direction: column; }
-}
-
-/* FOUNDERS / TEAM CREDIT UNDER COMMUNITY CHANNELS */
-.family-credit {
-  margin-top: 34px;
-  text-align: center;
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: clamp(24px, 3.6vw, 38px);
-  font-weight: 900;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  line-height: 1.15;
-  background: var(--grad);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
 }
