@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How To Install — Frag Hexa APK</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-hex">FH</span>
+        <span class="brand-text">Frag <span class="accent-grad-text">Hexa</span></span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="index.html#modes" class="nav-link">Game Modes</a>
+        <a href="index.html#features" class="nav-link">Features</a>
+        <a href="index.html#how-it-works" class="nav-link">How It Works</a>
+        <a href="index.html#faq" class="nav-link">FAQ</a>
+        <a href="how-to-install.html" class="nav-link active">How To Install</a>
+        <div class="nav-dropdown">
+          <button class="nav-link dropdown-btn" type="button">About Us ▾</button>
+          <div class="dropdown-menu">
+            <a href="about.html">About Frag Hexa</a>
+            <a href="privacy-policy.html">Privacy Policy</a>
+            <a href="terms-and-conditions.html">Terms & Conditions</a>
+          </div>
+        </div>
+        <a href="contact.html" class="nav-link">Contact Us</a>
+      </nav>
+      <div class="nav-actions">
+        <div class="theme-picker-wrap">
+          <button class="theme-btn" id="themeToggleBtn" type="button"><span class="theme-dot"></span> Theme</button>
+          <div class="theme-popover" id="themePopover">
+            <div class="tp-head"><strong>Select Gradient Theme</strong><span>12 Presets</span></div>
+            <div class="theme-grid" id="themeGrid"></div>
+          </div>
+        </div>
+        <button class="btn btn-primary download-trigger" type="button">⬇ Download App</button>
+        <button class="mobile-toggle" id="mobileToggle" type="button">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="eyebrow">— Installation Guide</div>
+      <h1>How To Install Frag Hexa APK</h1>
+      <p>Follow these 4 simple steps to download and install the official Frag Hexa Android app safely on your phone.</p>
+    </div>
+  </section>
+
+  <section class="page-content">
+    <div class="container">
+      <div class="install-grid">
+        <div class="install-step-card">
+          <span class="step-badge">STEP 1</span>
+          <h3>Download the Official APK</h3>
+          <p>Tap any <strong>Download App</strong> or <strong>Download APK</strong> button on this website to save <code>FragHexa-v1.0.0.apk</code> directly to your Android device.</p>
+        </div>
+        <div class="install-step-card">
+          <span class="step-badge">STEP 2</span>
+          <h3>Open Downloaded File</h3>
+          <p>Open your browser's <strong>Downloads</strong> folder or Android File Manager and tap on the downloaded <code>FragHexa-v1.0.0.apk</code> file.</p>
+        </div>
+        <div class="install-step-card">
+          <span class="step-badge">STEP 3</span>
+          <h3>Allow Unknown Sources</h3>
+          <p>If Android shows a security prompt for installing apps outside Play Store, tap <strong>Settings → Allow from this source</strong> and go back.</p>
+        </div>
+        <div class="install-step-card">
+          <span class="step-badge">STEP 4</span>
+          <h3>Install, Sign Up & Play</h3>
+          <p>Tap <strong>Install</strong>, open Frag Hexa, register using your email and Free Fire MAX UID, and join your first match.</p>
+        </div>
+      </div>
+
+      <div class="doc-card">
+        <h2>Common Installation Tips</h2>
+        <ul>
+          <li><strong>Google Play Protect Notice:</strong> Because Frag Hexa is distributed directly via our official website, Play Protect may ask for confirmation. Tap <em>More details → Install anyway</em>.</li>
+          <li><strong>Storage Space:</strong> Keep at least 150 MB of free internal storage before installing the APK.</li>
+          <li><strong>Always Use Official Link:</strong> Only download the APK from <code>fraghexa.in</code> to avoid modified or outdated files.</li>
+        </ul>
+        <div style="margin-top: 22px;">
+          <button class="btn btn-primary btn-lg download-trigger" type="button">▶ Download Frag Hexa APK (v1.0.0)</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="index.html" class="brand light"><span class="brand-hex">FH</span><span class="brand-text">Frag <span class="accent-grad-text">Hexa</span></span></a>
+        <p class="footer-desc">Frag Hexa is a Free Fire MAX tournament app with daily matches, transparent results and coin rewards.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="index.html#modes">Game Modes</a></li>
+          <li><a href="index.html#features">Features</a></li>
+          <li><a href="index.html#how-it-works">How It Works</a></li>
+          <li><a href="index.html#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="how-to-install.html">How To Install</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="privacy-policy.html">Privacy Policy</a></li>
+          <li><a href="terms-and-conditions.html">Terms & Conditions</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Get in touch</h4>
+        <ul class="contact-list">
+          <li>✉ support@fraghexa.in</li>
+          <li>🕒 Support: 08:00 am to 10:00 pm</li>
+          <li>📍 India</li>
+        </ul>
+        <button class="btn btn-dark-outline download-trigger" type="button">⬇ Download APK</button>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>Copyright © 2026 Frag Hexa. All rights reserved.</span>
+      <p>Frag Hexa is an independent tournament platform and is not affiliated with, endorsed by or sponsored by Garena. Free Fire and Free Fire MAX are trademarks of their respective owners.</p>
+    </div>
+  </footer>
+
+  <div class="modal" id="downloadModal">
+    <div class="modal-card">
+      <button class="modal-close" type="button">✕</button>
+      <div class="eyebrow">— Android APK</div>
+      <h3>Download Frag Hexa</h3>
+      <p class="modal-sub">Version <strong>v1.0.0</strong> • Direct Android Package</p>
+      <div class="qr-box">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=https://fraghexa.in" alt="Scan QR" />
+        <small>Scan with your phone camera or tap below</small>
+      </div>
+      <a href="#apk-file" class="btn btn-primary btn-block" id="directApkBtn">⬇ Start APK Download (v1.0.0)</a>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
