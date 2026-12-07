@@ -14,7 +14,10 @@
   <header class="navbar">
     <div class="container nav-inner">
       <a href="index.html" class="brand">
-        <span class="brand-hex">FH</span>
+        <div class="brand-logo-wrap">
+          <img src="logo.png" alt="Frag Hexa Logo" class="brand-logo" onerror="this.parentElement.classList.add('no-img')" />
+          <span class="brand-hex-fallback">FH</span>
+        </div>
         <span class="brand-text">Frag <span class="accent-grad-text">Hexa</span></span>
       </a>
       <nav class="nav-links" id="navLinks">
@@ -60,11 +63,12 @@
     <div class="container contact-grid">
       <div>
         <div class="doc-card">
-          <h2>Official Support Channels</h2>
+          <h2>Official Support & Community Links</h2>
           <ul>
-            <li><strong>Email Support:</strong> support@fraghexa.in</li>
-            <li><strong>Working Hours:</strong> 08:00 AM to 10:00 PM IST (All 7 Days)</li>
-            <li><strong>In-App Help Center:</strong> Open the Frag Hexa app → <em>Support</em> tab to copy your User ID in one tap and connect directly via Telegram or WhatsApp.</li>
+            <li><strong>Email Support:</strong> <a href="mailto:fraghexa@gmail.com" style="color:var(--c1)">fraghexa@gmail.com</a></li>
+            <li><strong>Customer Support (Telegram):</strong> <a href="https://t.me/FRAGHEXASUPPORT" target="_blank" rel="noopener" style="color:var(--c1)">https://t.me/FRAGHEXASUPPORT</a></li>
+            <li><strong>Official WhatsApp Channel:</strong> <a href="https://whatsapp.com/channel/0029Vb9mI6UKbYMNkRVDpW0i" target="_blank" rel="noopener" style="color:var(--c1)">Join WhatsApp Channel</a></li>
+            <li><strong>Support Hours:</strong> 08:00 AM to 10:00 PM IST (Daily)</li>
           </ul>
         </div>
 
@@ -100,7 +104,7 @@
           <label for="sMsg">Message</label>
           <textarea id="sMsg" rows="4" class="form-control" placeholder="Describe your issue clearly..." required></textarea>
         </div>
-        <button type="submit" class="btn btn-primary btn-lg">Send Support Request →</button>
+        <button type="submit" class="btn btn-primary btn-lg">Send to fraghexa@gmail.com →</button>
       </form>
     </div>
   </section>
@@ -108,8 +112,18 @@
   <footer class="footer">
     <div class="container footer-grid">
       <div>
-        <a href="index.html" class="brand light"><span class="brand-hex">FH</span><span class="brand-text">Frag <span class="accent-grad-text">Hexa</span></span></a>
+        <a href="index.html" class="brand">
+          <div class="brand-logo-wrap">
+            <img src="logo.png" alt="Frag Hexa Logo" class="brand-logo" onerror="this.parentElement.classList.add('no-img')" />
+            <span class="brand-hex-fallback">FH</span>
+          </div>
+          <span class="brand-text">Frag <span class="accent-grad-text">Hexa</span></span>
+        </a>
         <p class="footer-desc">Frag Hexa is a Free Fire MAX tournament app with daily matches, transparent results and coin rewards.</p>
+        <div class="social-row">
+          <a href="https://whatsapp.com/channel/0029Vb9mI6UKbYMNkRVDpW0i" target="_blank" rel="noopener" class="social-btn" title="WhatsApp Channel">💬</a>
+          <a href="https://t.me/FRAGHEXASUPPORT" target="_blank" rel="noopener" class="social-btn" title="Telegram Support">✈️</a>
+        </div>
       </div>
       <div>
         <h4>Explore</h4>
@@ -133,7 +147,8 @@
       <div>
         <h4>Get in touch</h4>
         <ul class="contact-list">
-          <li>✉ support@fraghexa.in</li>
+          <li>✉ <a href="mailto:fraghexa@gmail.com">fraghexa@gmail.com</a></li>
+          <li>✈️ <a href="https://t.me/FRAGHEXASUPPORT" target="_blank" rel="noopener">@FRAGHEXASUPPORT</a></li>
           <li>🕒 Support: 08:00 am to 10:00 pm</li>
           <li>📍 India</li>
         </ul>
@@ -170,7 +185,7 @@
       const msg = document.getElementById('sMsg').value;
       const subject = encodeURIComponent(`[Frag Hexa Support] ${topic} - ${uid}`);
       const body = encodeURIComponent(`Name: ${name}\nUID/Email: ${uid}\nCategory: ${topic}\n\nMessage:\n${msg}`);
-      window.location.href = `mailto:support@fraghexa.in?subject=${subject}&body=${body}`;
+      window.location.href = `mailto:fraghexa@gmail.com?subject=${subject}&body=${body}`;
     });
   </script>
 </body>
