@@ -1,4 +1,4 @@
-// 12 Gradient Themes from your reference palette
+// 12 Gradient Themes
 const gradientThemes = [
   { id: 'violet-blue', name: 'Violet Blue', c1: '#f92edc', c2: '#811fee', c3: '#001af5', accent: '#811fee', btnText: '#ffffff' },
   { id: 'cyber-pink', name: 'Cyber Pink', c1: '#0ad3fa', c2: '#c74d97', c3: '#e20c75', accent: '#e20c75', btnText: '#ffffff' },
@@ -33,7 +33,6 @@ function applyGradientTheme(themeId) {
   });
 }
 
-// Render 12 swatches inside the Theme Switcher popover
 if (themeGrid) {
   gradientThemes.forEach((t, index) => {
     const btn = document.createElement('button');
@@ -62,7 +61,6 @@ document.addEventListener('click', (e) => {
   }
 });
 
-// Load saved theme (defaults to #3 Emerald Cobalt)
 applyGradientTheme(localStorage.getItem('fragHexaTheme') || 'emerald-cobalt');
 
 // Mobile Navigation Toggle
@@ -106,76 +104,32 @@ document.querySelectorAll('.download-trigger').forEach((btn) => {
   btn.addEventListener('click', () => downloadModal.classList.add('open'));
 });
 
-// Sub-Pages & App Preview Lightbox Modal
+// App Preview iPhone 18 Full-Size Lightbox
 const infoModal = document.getElementById('infoModal');
 const infoEyebrow = document.getElementById('infoEyebrow');
 const infoTitle = document.getElementById('infoTitle');
 const infoBody = document.getElementById('infoBody');
 
-const modalContent = {
-  installModal: {
-    eyebrow: '— Installation Guide',
-    title: 'How To Install Frag Hexa APK',
-    body: `
-      <p><strong>1. Download APK:</strong> Tap any "Download App" button on this website to save <code>FragHexa-v1.0.0.apk</code>.</p>
-      <p><strong>2. Allow Unknown Sources:</strong> Open the downloaded file. When Android asks for permission, tap <em>Settings → Allow from this source</em>.</p>
-      <p><strong>3. Install & Login:</strong> Tap Install, open Frag Hexa, register your profile with your Free Fire UID, and join matches.</p>
-    `
-  },
-  aboutModal: {
-    eyebrow: '— About Us',
-    title: 'About Frag Hexa',
-    body: `
-      <p>Frag Hexa is an independent competitive gaming platform built for Free Fire MAX players who want structured daily custom tournaments, transparent results, and instant wallet tracking.</p>
-      <p>Every match enforces strict fair-play rules and mandatory gameplay recording so genuine skill always wins.</p>
-    `
-  },
-  privacyModal: {
-    eyebrow: '— Legal',
-    title: 'Privacy Policy',
-    body: `
-      <p>We collect only essential account details (name, email/phone, Free Fire UID, and device security identifier) to run tournaments, prevent multi-account abuse, and process Win Coin payouts.</p>
-      <p>We never sell or publicly expose your private contact or payment details.</p>
-    `
-  },
-  termsModal: {
-    eyebrow: '— Legal',
-    title: 'Terms & Conditions',
-    body: `
-      <p><strong>1. Fair Play:</strong> Hacks, third-party tools, teaming, or emulator bypasses result in immediate permanent bans and forfeiture of coins.</p>
-      <p><strong>2. Screen Recording:</strong> Complete gameplay screen recording is compulsory for any dispute or hacker refund claim.</p>
-      <p><strong>3. Wallets:</strong> Deposit Coins are for match entry only; Win Coins (min 50) are eligible for withdrawal.</p>
-    `
-  },
-  contactModal: {
-    eyebrow: '— Help Desk',
-    title: 'Contact Us',
-    body: `
-      <p><strong>Support Hours:</strong> 08:00 AM to 10:00 PM IST (Daily)</p>
-      <p><strong>Email:</strong> support@fraghexa.in</p>
-      <p><strong>Telegram & WhatsApp:</strong> Available inside the Frag Hexa app Support tab for fastest match-dispute resolution.</p>
-    `
-  }
-};
-
-document.querySelectorAll('[data-modal]').forEach((link) => {
-  link.addEventListener('click', (e) => {
-    e.preventDefault();
-    const key = link.getAttribute('data-modal');
-    const data = modalContent[key];
-    if (!data) return;
-    infoEyebrow.textContent = data.eyebrow;
-    infoTitle.textContent = data.title;
-    infoBody.innerHTML = data.body;
-    infoModal.classList.add('open');
-  });
-});
-
 document.querySelectorAll('.preview-item').forEach((card) => {
   card.addEventListener('click', () => {
-    infoEyebrow.textContent = '— App Screen Preview';
-    infoTitle.textContent = card.getAttribute('data-title');
-    infoBody.innerHTML = `<p>${card.getAttribute('data-desc')}</p>`;
+    const imgSrc = card.getAttribute('data-img');
+    const title = card.getAttribute('data-title');
+    const desc = card.getAttribute('data-desc');
+    infoEyebrow.textContent = '— iPhone 18 App Preview';
+    infoTitle.textContent = title;
+    infoBody.innerHTML = `
+      <div class="iphone18" style="width: 230px; margin: 6px auto;">
+        <div class="iphone18-screen">
+          <div class="iphone18-island"></div>
+          <img src="${imgSrc}" alt="${title}" class="iphone18-img" onerror="this.parentElement.classList.add('no-img')" />
+          <div class="iphone18-fallback" style="justify-content:center; align-items:center;">
+            <p style="font-size:12px;">Upload <b>${imgSrc}</b> in GitHub to preview screenshot</p>
+          </div>
+          <div class="iphone18-homebar"></div>
+        </div>
+      </div>
+      <p>${desc}</p>
+    `;
     infoModal.classList.add('open');
   });
 });
