@@ -34,7 +34,7 @@
           <div class="dropdown-menu">
             <a href="about.html">About Frag Hexa</a>
             <a href="privacy-policy.html">Privacy Policy</a>
-            <a href="terms-and-conditions.html">Terms &amp; Conditions</a>
+            <a href="terms-and-conditions.html">Terms & Conditions</a>
           </div>
         </div>
         <a href="contact.html" class="nav-link">Contact Us</a>
@@ -72,29 +72,29 @@
   <section class="page-content">
     <div class="container">
       <div class="install-grid">
-        <div class="install-step-card">
+        <div class="install-step-card reveal">
           <span class="step-badge">STEP 1</span>
           <h3>Download the Official APK</h3>
           <p>Tap any <strong>Download App</strong> or <strong>Download APK</strong> button on this website to save <code>FragHexa-v1.0.0.apk</code> directly to your Android device.</p>
         </div>
-        <div class="install-step-card">
+        <div class="install-step-card reveal">
           <span class="step-badge">STEP 2</span>
           <h3>Open Downloaded File</h3>
           <p>Open your browser's <strong>Downloads</strong> folder or Android File Manager and tap on the downloaded <code>FragHexa-v1.0.0.apk</code> file.</p>
         </div>
-        <div class="install-step-card">
+        <div class="install-step-card reveal">
           <span class="step-badge">STEP 3</span>
           <h3>Allow Unknown Sources</h3>
           <p>If Android shows a security prompt for installing apps outside Play Store, tap <strong>Settings → Allow from this source</strong> and go back.</p>
         </div>
-        <div class="install-step-card">
+        <div class="install-step-card reveal">
           <span class="step-badge">STEP 4</span>
-          <h3>Install, Sign Up &amp; Play</h3>
+          <h3>Install, Sign Up & Play</h3>
           <p>Tap <strong>Install</strong>, open Frag Hexa, register using your email and Free Fire MAX UID, and join your first match.</p>
         </div>
       </div>
 
-      <div class="doc-card">
+      <div class="doc-card reveal">
         <h2>Common Installation Tips</h2>
         <ul>
           <li><strong>Google Play Protect Notice:</strong> Because Frag Hexa is distributed directly via our official website, Play Protect may ask for confirmation. Tap <em>More details → Install anyway</em>.</li>
@@ -108,7 +108,7 @@
     </div>
   </section>
 
-  <!-- ZERO-EMOJI FOOTER -->
+  <!-- FOOTER -->
   <footer class="footer">
     <div class="container footer-grid">
       <div>
@@ -148,7 +148,7 @@
           <li><a href="how-to-install.html">How To Install</a></li>
           <li><a href="about.html">About Us</a></li>
           <li><a href="privacy-policy.html">Privacy Policy</a></li>
-          <li><a href="terms-and-conditions.html">Terms &amp; Conditions</a></li>
+          <li><a href="terms-and-conditions.html">Terms & Conditions</a></li>
           <li><a href="contact.html">Contact Us</a></li>
         </ul>
       </div>
