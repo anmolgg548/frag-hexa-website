@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us — Frag Hexa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-hex">FH</span>
+        <span class="brand-text">Frag <span class="accent-grad-text">Hexa</span></span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="index.html#modes" class="nav-link">Game Modes</a>
+        <a href="index.html#features" class="nav-link">Features</a>
+        <a href="index.html#how-it-works" class="nav-link">How It Works</a>
+        <a href="index.html#faq" class="nav-link">FAQ</a>
+        <a href="how-to-install.html" class="nav-link">How To Install</a>
+        <div class="nav-dropdown">
+          <button class="nav-link dropdown-btn" type="button">About Us ▾</button>
+          <div class="dropdown-menu">
+            <a href="about.html">About Frag Hexa</a>
+            <a href="privacy-policy.html">Privacy Policy</a>
+            <a href="terms-and-conditions.html">Terms & Conditions</a>
+          </div>
+        </div>
+        <a href="contact.html" class="nav-link active">Contact Us</a>
+      </nav>
+      <div class="nav-actions">
+        <div class="theme-picker-wrap">
+          <button class="theme-btn" id="themeToggleBtn" type="button"><span class="theme-dot"></span> Theme</button>
+          <div class="theme-popover" id="themePopover">
+            <div class="tp-head"><strong>Select Gradient Theme</strong><span>12 Presets</span></div>
+            <div class="theme-grid" id="themeGrid"></div>
+          </div>
+        </div>
+        <button class="btn btn-primary download-trigger" type="button">⬇ Download App</button>
+        <button class="mobile-toggle" id="mobileToggle" type="button">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="eyebrow">— Help Desk</div>
+      <h1>Contact Frag Hexa Support</h1>
+      <p>Need help with a match result, deposit, or withdrawal? Reach out to our team between 08:00 AM and 10:00 PM IST.</p>
+    </div>
+  </section>
+
+  <section class="page-content">
+    <div class="container contact-grid">
+      <div>
+        <div class="doc-card">
+          <h2>Official Support Channels</h2>
+          <ul>
+            <li><strong>Email Support:</strong> support@fraghexa.in</li>
+            <li><strong>Working Hours:</strong> 08:00 AM to 10:00 PM IST (All 7 Days)</li>
+            <li><strong>In-App Help Center:</strong> Open the Frag Hexa app → <em>Support</em> tab to copy your User ID in one tap and connect directly via Telegram or WhatsApp.</li>
+          </ul>
+        </div>
+
+        <div class="doc-card">
+          <h2>Before Reporting a Match Dispute</h2>
+          <ul>
+            <li>Keep your full match screen recording ready (Google Drive or YouTube unlisted link).</li>
+            <li>Mention the exact <strong>Match ID</strong>, match time, and opponent's Free Fire UID.</li>
+          </ul>
+        </div>
+      </div>
+
+      <form class="contact-form" id="supportForm">
+        <h2 style="font-size: 28px; color: #FFFFFF;">Send Us a Message</h2>
+        <div class="form-group">
+          <label for="sName">Your Name</label>
+          <input type="text" id="sName" class="form-control" placeholder="Enter your full name" required />
+        </div>
+        <div class="form-group">
+          <label for="sUid">Free Fire UID / Registered Email</label>
+          <input type="text" id="sUid" class="form-control" placeholder="e.g. 2489104512 or player@gmail.com" required />
+        </div>
+        <div class="form-group">
+          <label for="sTopic">Issue Category</label>
+          <select id="sTopic" class="form-control">
+            <option value="Withdrawal / Win Coins">Withdrawal / Win Coins</option>
+            <option value="Deposit / Add Coins">Deposit / Add Coins</option>
+            <option value="Match Dispute / Fair Play">Match Dispute / Fair Play</option>
+            <option value="App / Account Help">App / Account Help</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="sMsg">Message</label>
+          <textarea id="sMsg" rows="4" class="form-control" placeholder="Describe your issue clearly..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg">Send Support Request →</button>
+      </form>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="index.html" class="brand light"><span class="brand-hex">FH</span><span class="brand-text">Frag <span class="accent-grad-text">Hexa</span></span></a>
+        <p class="footer-desc">Frag Hexa is a Free Fire MAX tournament app with daily matches, transparent results and coin rewards.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="index.html#modes">Game Modes</a></li>
+          <li><a href="index.html#features">Features</a></li>
+          <li><a href="index.html#how-it-works">How It Works</a></li>
+          <li><a href="index.html#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="how-to-install.html">How To Install</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="privacy-policy.html">Privacy Policy</a></li>
+          <li><a href="terms-and-conditions.html">Terms & Conditions</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Get in touch</h4>
+        <ul class="contact-list">
+          <li>✉ support@fraghexa.in</li>
+          <li>🕒 Support: 08:00 am to 10:00 pm</li>
+          <li>📍 India</li>
+        </ul>
+        <button class="btn btn-dark-outline download-trigger" type="button">⬇ Download APK</button>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>Copyright © 2026 Frag Hexa. All rights reserved.</span>
+      <p>Frag Hexa is an independent tournament platform and is not affiliated with, endorsed by or sponsored by Garena. Free Fire and Free Fire MAX are trademarks of their respective owners.</p>
+    </div>
+  </footer>
+
+  <div class="modal" id="downloadModal">
+    <div class="modal-card">
+      <button class="modal-close" type="button">✕</button>
+      <div class="eyebrow">— Android APK</div>
+      <h3>Download Frag Hexa</h3>
+      <p class="modal-sub">Version <strong>v1.0.0</strong> • Direct Android Package</p>
+      <div class="qr-box">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=https://fraghexa.in" alt="Scan QR" />
+        <small>Scan with your phone camera or tap below</small>
+      </div>
+      <a href="#apk-file" class="btn btn-primary btn-block" id="directApkBtn">⬇ Start APK Download (v1.0.0)</a>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    document.getElementById('supportForm')?.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('sName').value;
+      const uid = document.getElementById('sUid').value;
+      const topic = document.getElementById('sTopic').value;
+      const msg = document.getElementById('sMsg').value;
+      const subject = encodeURIComponent(`[Frag Hexa Support] ${topic} - ${uid}`);
+      const body = encodeURIComponent(`Name: ${name}\nUID/Email: ${uid}\nCategory: ${topic}\n\nMessage:\n${msg}`);
+      window.location.href = `mailto:support@fraghexa.in?subject=${subject}&body=${body}`;
+    });
+  </script>
+</body>
+</html>
