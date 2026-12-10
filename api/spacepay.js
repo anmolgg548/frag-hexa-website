@@ -23,10 +23,30 @@ module.exports = async (req, res) => {
   const body = typeof req.body === "string" ? JSON.parse(req.body || "{}") : (req.body || {});
 
   try {
+    // Browser se direct SpacePay response check karne ke liye (?action=test)
+    if (action === "test") {
+      const spRes = await fetch("https://spacepay.in/api/payment/v1/pay", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          public_key: PUBLIC_KEY,
+          secret_key: SECRET_KEY,
+          customer_mobile: "9876543210",
+          amount: "10",
+          order_id: "TEST_" + Date.now(),
+          redirect_url: "https://www.fraghexa.in",
+          note: "Test order"
+        })
+      });
+      const rawText = await spRes.text();
+      return res.status(200).json({ httpStatus: spRes.status, spacepayResponse: rawText });
+    }
+
+    // 1. CREATE ORDER (?action=create)
     if (action === "create") {
       const { orderId, amount } = body;
       if (!orderId || !amount || Number(amount) <= 0) {
-        return res.status(400).json({ message: "Invalid orderId or amount" });
+        return res.status(200).json({ status: false, message: "Invalid orderId or amount" });
       }
 
       const spRes = await fetch("https://spacepay.in/api/payment/v1/pay", {
@@ -35,20 +55,30 @@ module.exports = async (req, res) => {
         body: JSON.stringify({
           public_key: PUBLIC_KEY,
           secret_key: SECRET_KEY,
-          customer_mobile: "9999999999",
+          customer_mobile: "9876543210",
           amount: String(amount),
           order_id: orderId,
-          redirect_url: "https://frag-hexa.web.app/success",
+          redirect_url: "https://www.fraghexa.in",
           note: "Add money"
         })
       });
 
-      const spData = await spRes.json();
-      const paymentUrl = spData?.result?.payment_url || "";
-      const spOrderId = spData?.result?.orderId || orderId;
+      const rawText = await spRes.text();
+      let spData = {};
+      try {
+        spData = JSON.parse(rawText);
+      } catch (_) {
+        return res.status(200).json({ status: false, message: "SpacePay Invalid Response: " + rawText.slice(0, 120) });
+      }
+
+      const paymentUrl = spData?.result?.payment_url || spData?.payment_url || "";
+      const spOrderId = spData?.result?.orderId || spData?.orderId || orderId;
 
       if (!paymentUrl) {
-        return res.status(400).json({ message: spData.message || "SpacePay order creation failed" });
+        return res.status(200).json({
+          status: false,
+          message: spData.message || spData.error || "SpacePay error: " + rawText.slice(0, 120)
+        });
       }
 
       await db.collection("depositOrders").doc(orderId).set(
@@ -59,6 +89,7 @@ module.exports = async (req, res) => {
       return res.status(200).json({ status: true, payment_url: paymentUrl });
     }
 
+    // 2. WEBHOOK CALLBACK (?action=webhook)
     if (action === "webhook") {
       const incomingId = body.order_id || body.ORDERID || body.orderId || req.query.order_id || "";
       if (!incomingId) return res.status(400).send("Missing order_id");
@@ -161,6 +192,6 @@ module.exports = async (req, res) => {
 
     return res.status(200).json({ status: true, message: "SpacePay Vercel API Active" });
   } catch (err) {
-    return res.status(500).json({ message: err.message });
+    return res.status(200).json({ status: false, message: "Server error: " + err.message });
   }
 };
