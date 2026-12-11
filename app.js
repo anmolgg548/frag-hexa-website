@@ -19,6 +19,15 @@ const themeGrid = document.getElementById('themeGrid');
 const themePopover = document.getElementById('themePopover');
 const themeToggleBtn = document.getElementById('themeToggleBtn');
 
+let liveApkUrl = '';
+let liveScreenMap = {
+  'screen-home.png': 'screen-home.png',
+  'screen-wallet.png': 'screen-wallet.png',
+  'screen-addcoins.png': 'screen-addcoins.png',
+  'screen-withdraw.png': 'screen-withdraw.png',
+  'screen-support.png': 'screen-support.png'
+};
+
 function applyGradientTheme(themeId) {
   const theme = gradientThemes.find((t) => t.id === themeId) || gradientThemes[2];
   root.style.setProperty('--c1', theme.c1);
@@ -156,14 +165,26 @@ document.getElementById('scrollTop')?.addEventListener('click', () => {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 });
 
-// Download Modal
+// Download Modal & Direct APK Link
 const downloadModal = document.getElementById('downloadModal');
+const directApkBtn = document.getElementById('directApkBtn');
+
 document.querySelectorAll('.download-trigger').forEach((btn) => {
   btn.addEventListener('click', () => {
     navLinks?.classList.remove('open');
     if (mobileToggle) mobileToggle.textContent = '☰';
     downloadModal.classList.add('open');
   });
+});
+
+directApkBtn?.addEventListener('click', (e) => {
+  if (liveApkUrl) {
+    directApkBtn.setAttribute('href', liveApkUrl);
+    directApkBtn.setAttribute('target', '_blank');
+    directApkBtn.setAttribute('rel', 'noopener');
+  } else {
+    e.preventDefault();
+  }
 });
 
 // App Preview iPhone 18 Full-Size Lightbox
@@ -174,9 +195,10 @@ const infoBody = document.getElementById('infoBody');
 
 document.querySelectorAll('.preview-item').forEach((card) => {
   card.addEventListener('click', () => {
-    const imgSrc = card.getAttribute('data-img');
-    const title = card.getAttribute('data-title');
-    const desc = card.getAttribute('data-desc');
+    const baseSrc = card.getAttribute('data-img') || '';
+    const imgSrc = liveScreenMap[baseSrc] || baseSrc;
+    const title = card.getAttribute('data-title') || 'Screen Preview';
+    const desc = card.getAttribute('data-desc') || '';
     infoEyebrow.textContent = '— iPhone 18 App Preview';
     infoTitle.textContent = title;
     infoBody.innerHTML = `
@@ -185,7 +207,7 @@ document.querySelectorAll('.preview-item').forEach((card) => {
           <div class="iphone18-island"></div>
           <img src="${imgSrc}" alt="${title}" class="iphone18-img" onerror="this.parentElement.classList.add('no-img')" />
           <div class="iphone18-fallback" style="justify-content:center; align-items:center;">
-            <p style="font-size:12px;">Upload <b>${imgSrc}</b> in GitHub to preview screenshot</p>
+            <p style="font-size:12px;">Upload <b>${baseSrc}</b> or set URL in Admin to preview screenshot</p>
           </div>
           <div class="iphone18-homebar"></div>
         </div>
@@ -204,3 +226,77 @@ document.querySelectorAll('.modal').forEach((modal) => {
     }
   });
 });
+
+// Sync Live Stats, APK Link & Screenshots from Firestore via Vercel API
+fetch('/api/site-config', { cache: 'no-store' })
+  .then((res) => res.json())
+  .then((data) => {
+    if (!data || data.status === false) return;
+
+    const stats = data.stats || {};
+    const statPlayers = document.getElementById('statPlayers');
+    const statMatches = document.getElementById('statMatches');
+    const statModes = document.getElementById('statModes');
+
+    if (statPlayers && typeof stats.registeredPlayers === 'number') {
+      statPlayers.textContent = String(stats.registeredPlayers);
+    }
+    if (statMatches && typeof stats.matchesCompleted === 'number') {
+      statMatches.textContent = String(stats.matchesCompleted);
+    }
+    if (statModes && typeof stats.gameModesLive === 'number') {
+      statModes.textContent = String(stats.gameModesLive);
+    }
+
+    document.querySelectorAll('.dark-stats-bar .stat-box').forEach((box) => {
+      const label = (box.querySelector('.stat-label')?.textContent || '').trim().toLowerCase();
+      const num = box.querySelector('.stat-num');
+      if (label === 'new tournaments' && num && typeof stats.newTournaments === 'number') {
+        num.textContent = String(stats.newTournaments);
+      }
+    });
+
+    if (typeof data.apkUrl === 'string' && data.apkUrl.trim()) {
+      liveApkUrl = data.apkUrl.trim();
+      if (directApkBtn) {
+        directApkBtn.setAttribute('href', liveApkUrl);
+        directApkBtn.setAttribute('target', '_blank');
+        directApkBtn.setAttribute('rel', 'noopener');
+      }
+      const qrImg = downloadModal?.querySelector('.qr-box img');
+      if (qrImg) {
+        qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(liveApkUrl)}`;
+      }
+    }
+
+    const shots = data.screenshots || {};
+    if (shots.home) liveScreenMap['screen-home.png'] = shots.home;
+    if (shots.wallet) liveScreenMap['screen-wallet.png'] = shots.wallet;
+    if (shots.addCoins) liveScreenMap['screen-addcoins.png'] = shots.addCoins;
+    if (shots.withdraw) liveScreenMap['screen-withdraw.png'] = shots.withdraw;
+    if (shots.support) liveScreenMap['screen-support.png'] = shots.support;
+
+    document.querySelectorAll('img.iphone18-img').forEach((img) => {
+      const origSrc = img.getAttribute('data-orig-src') || img.getAttribute('src') || '';
+      if (!img.getAttribute('data-orig-src')) {
+        img.setAttribute('data-orig-src', origSrc);
+      }
+      const mapped = liveScreenMap[origSrc];
+      if (mapped && mapped !== origSrc) {
+        img.parentElement?.classList.remove('no-img');
+        img.src = mapped;
+      }
+    });
+
+    document.querySelectorAll('.preview-item').forEach((item) => {
+      const origDataImg = item.getAttribute('data-orig-img') || item.getAttribute('data-img') || '';
+      if (!item.getAttribute('data-orig-img')) {
+        item.setAttribute('data-orig-img', origDataImg);
+      }
+      const mapped = liveScreenMap[origDataImg];
+      if (mapped) {
+        item.setAttribute('data-img', mapped);
+      }
+    });
+  })
+  .catch(() => {});
