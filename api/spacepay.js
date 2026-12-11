@@ -12,6 +12,18 @@ const db = admin.firestore();
 const PUBLIC_KEY = "pk_366c55664b77fa4828cd455508e0cc43b1c344a0f2bf2e3b5c960316d73ad9c0";
 const SECRET_KEY = "bbba2d558b81f8781cd2462bae23a78d7b97389bc0b74c9fae48a1b967cf444a";
 
+function extractUpiFromText(text) {
+  if (!text) return "";
+  const direct = text.match(/upi:\/\/pay\?[^"'\\\s<>]+/i);
+  if (direct && direct[0]) return direct[0].replace(/&amp;/g, "&");
+  try {
+    const decoded = decodeURIComponent(text);
+    const decMatch = decoded.match(/upi:\/\/pay\?[^"'\\\s<>]+/i);
+    if (decMatch && decMatch[0]) return decMatch[0].replace(/&amp;/g, "&");
+  } catch (_) {}
+  return "";
+}
+
 module.exports = async (req, res) => {
   res.setHeader("Access-Control-Allow-Origin", "*");
   res.setHeader("Access-Control-Allow-Methods", "GET,POST,OPTIONS");
@@ -23,7 +35,6 @@ module.exports = async (req, res) => {
   const body = typeof req.body === "string" ? JSON.parse(req.body || "{}") : (req.body || {});
 
   try {
-    // Browser se direct SpacePay response check karne ke liye (?action=test)
     if (action === "test") {
       const spRes = await fetch("https://spacepay.in/api/payment/v1/pay", {
         method: "POST",
@@ -81,12 +92,31 @@ module.exports = async (req, res) => {
         });
       }
 
+      // Extract upi:// link from SpacePay API response or checkout page HTML
+      let upiLink =
+        spData?.result?.upi_link ||
+        spData?.result?.upi_intent ||
+        spData?.upi_link ||
+        extractUpiFromText(rawText);
+
+      if (!upiLink) {
+        try {
+          const pageRes = await fetch(paymentUrl);
+          const pageHtml = await pageRes.text();
+          upiLink = extractUpiFromText(pageHtml);
+        } catch (_) {}
+      }
+
       await db.collection("depositOrders").doc(orderId).set(
         { spacepayOrderId: spOrderId },
         { merge: true }
       );
 
-      return res.status(200).json({ status: true, payment_url: paymentUrl });
+      return res.status(200).json({
+        status: true,
+        payment_url: paymentUrl,
+        upi_link: upiLink
+      });
     }
 
     // 2. WEBHOOK CALLBACK (?action=webhook)
