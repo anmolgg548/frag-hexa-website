@@ -44,16 +44,6 @@ module.exports = async (req, res) => {
       payCfg.apkUrl ||
       "";
 
-    const screenshots = Array.isArray(webCfg.screenshots)
-      ? webCfg.screenshots
-      : {
-          home: webCfg.homeScreenshotUrl || "",
-          wallet: webCfg.walletScreenshotUrl || "",
-          addCoins: webCfg.addCoinsScreenshotUrl || "",
-          withdraw: webCfg.withdrawScreenshotUrl || "",
-          support: webCfg.supportScreenshotUrl || ""
-        };
-
     return res.status(200).json({
       status: true,
       apkUrl,
@@ -75,7 +65,13 @@ module.exports = async (req, res) => {
             ? webCfg.newTournamentsOverride
             : newTournaments
       },
-      screenshots
+      screenshots: {
+        home: webCfg.homeScreenshotUrl || "",
+        wallet: webCfg.walletScreenshotUrl || "",
+        addCoins: webCfg.addCoinsScreenshotUrl || "",
+        withdraw: webCfg.withdrawScreenshotUrl || "",
+        support: webCfg.supportScreenshotUrl || ""
+      }
     });
   } catch (err) {
     return res.status(200).json({
