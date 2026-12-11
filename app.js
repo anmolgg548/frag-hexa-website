@@ -173,7 +173,7 @@ document.querySelectorAll('.download-trigger').forEach((btn) => {
   btn.addEventListener('click', () => {
     navLinks?.classList.remove('open');
     if (mobileToggle) mobileToggle.textContent = '☰';
-    downloadModal.classList.add('open');
+    downloadModal?.classList.add('open');
   });
 });
 
@@ -195,8 +195,8 @@ const infoBody = document.getElementById('infoBody');
 
 document.querySelectorAll('.preview-item').forEach((card) => {
   card.addEventListener('click', () => {
-    const baseSrc = card.getAttribute('data-img') || '';
-    const imgSrc = liveScreenMap[baseSrc] || baseSrc;
+    const baseSrc = card.getAttribute('data-orig-img') || card.getAttribute('data-img') || '';
+    const imgSrc = liveScreenMap[baseSrc] || card.getAttribute('data-img') || baseSrc;
     const title = card.getAttribute('data-title') || 'Screen Preview';
     const desc = card.getAttribute('data-desc') || '';
     infoEyebrow.textContent = '— iPhone 18 App Preview';
@@ -205,9 +205,9 @@ document.querySelectorAll('.preview-item').forEach((card) => {
       <div class="iphone18" style="width: 230px; margin: 6px auto;">
         <div class="iphone18-screen">
           <div class="iphone18-island"></div>
-          <img src="${imgSrc}" alt="${title}" class="iphone18-img" onerror="this.parentElement.classList.add('no-img')" />
+          <img src="${imgSrc}" alt="${title}" class="iphone18-img" onload="this.parentElement.classList.remove('no-img')" onerror="this.parentElement.classList.add('no-img')" />
           <div class="iphone18-fallback" style="justify-content:center; align-items:center;">
-            <p style="font-size:12px;">Upload <b>${baseSrc}</b> or set URL in Admin to preview screenshot</p>
+            <p style="font-size:12px;">Upload screenshot in Admin → App Settings</p>
           </div>
           <div class="iphone18-homebar"></div>
         </div>
@@ -227,12 +227,13 @@ document.querySelectorAll('.modal').forEach((modal) => {
   });
 });
 
-// Sync Live Stats, APK Link & Screenshots from Firestore via Vercel API
+// Sync Live Stats, APK Link & All 3 Phone Sections from Admin (appConfig/website)
 fetch('/api/site-config', { cache: 'no-store' })
   .then((res) => res.json())
   .then((data) => {
     if (!data || data.status === false) return;
 
+    // 1. Update Live Stats Bar
     const stats = data.stats || {};
     const statPlayers = document.getElementById('statPlayers');
     const statMatches = document.getElementById('statMatches');
@@ -256,12 +257,15 @@ fetch('/api/site-config', { cache: 'no-store' })
       }
     });
 
+    // 2. Update APK Link & Version across index.html + how-to-install.html
+    const ver = (data.apkVersion || 'v1.0.0').trim();
     if (typeof data.apkUrl === 'string' && data.apkUrl.trim()) {
       liveApkUrl = data.apkUrl.trim();
       if (directApkBtn) {
         directApkBtn.setAttribute('href', liveApkUrl);
         directApkBtn.setAttribute('target', '_blank');
         directApkBtn.setAttribute('rel', 'noopener');
+        directApkBtn.textContent = `Start APK Download (${ver})`;
       }
       const qrImg = downloadModal?.querySelector('.qr-box img');
       if (qrImg) {
@@ -269,6 +273,7 @@ fetch('/api/site-config', { cache: 'no-store' })
       }
     }
 
+    // 3. Inject Admin Screenshots into ALL 3 Sections (Hero 2 Phones + Wallet 2 Phones + App Preview 5 Phones)
     const shots = data.screenshots || {};
     if (shots.home) liveScreenMap['screen-home.png'] = shots.home;
     if (shots.wallet) liveScreenMap['screen-wallet.png'] = shots.wallet;
@@ -283,6 +288,9 @@ fetch('/api/site-config', { cache: 'no-store' })
       }
       const mapped = liveScreenMap[origSrc];
       if (mapped && mapped !== origSrc) {
+        img.onload = () => {
+          img.parentElement?.classList.remove('no-img');
+        };
         img.parentElement?.classList.remove('no-img');
         img.src = mapped;
       }
