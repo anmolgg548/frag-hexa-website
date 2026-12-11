@@ -236,14 +236,33 @@ module.exports = async (req, res) => {
       });
     }
 
-    // 2. ACTIVE VERIFY FROM APP (?action=verify)
+    // 2. ACTIVE VERIFY SINGLE ORDER (?action=verify)
     if (action === "verify") {
       const orderId = body.orderId || body.order_id || req.query.orderId || req.query.order_id || "";
       const result = await verifyAndCreditOrder(orderId);
       return res.status(200).json(result);
     }
 
-    // 3. WEBHOOK CALLBACK (?action=webhook)
+    // 3. AUTO-SYNC ALL PENDING ORDERS (?action=sync-pending)
+    if (action === "sync-pending") {
+      const snap = await db.collection("depositOrders")
+        .where("status", "==", "PENDING")
+        .limit(20)
+        .get();
+
+      const results = [];
+      for (const doc of snap.docs) {
+        const check = await verifyAndCreditOrder(doc.id);
+        results.push({
+          orderId: doc.id,
+          amount: doc.data().amount,
+          ...check
+        });
+      }
+      return res.status(200).json({ checked: results.length, results });
+    }
+
+    // 4. WEBHOOK CALLBACK (?action=webhook)
     if (action === "webhook") {
       const incomingId =
         body.order_id ||
