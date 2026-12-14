@@ -19,7 +19,7 @@ const themeGrid = document.getElementById('themeGrid');
 const themePopover = document.getElementById('themePopover');
 const themeToggleBtn = document.getElementById('themeToggleBtn');
 
-let liveApkUrl = '';
+let liveApkUrl = './FragHexa.apk';
 let liveScreenMap = {
   'screen-home.png': 'screen-home.png',
   'screen-wallet.png': 'screen-wallet.png',
@@ -97,7 +97,7 @@ aboutDropBtn?.addEventListener('click', (e) => {
   }
 });
 
-// Async image decoding for zero scroll stutter
+// Async image decoding
 document.querySelectorAll('img').forEach((img) => {
   img.decoding = 'async';
 });
@@ -118,7 +118,6 @@ if ('IntersectionObserver' in window) {
   );
   revealEls.forEach((el) => revealObserver.observe(el));
 
-  // 120FPS Optimization: Pause gradient animations on offscreen elements
   const animTargets = document.querySelectorAll(
     '.vivid-texture, .hero-title, .section-title, .feature-card h3, .mode-card h3, .step-item h3, .preview-item h4, .faq-q span:first-child, .family-credit, .cta-left h2, .footer h4, .stat-num'
   );
@@ -177,13 +176,12 @@ document.querySelectorAll('.download-trigger').forEach((btn) => {
   });
 });
 
-directApkBtn?.addEventListener('click', (e) => {
-  if (liveApkUrl) {
-    directApkBtn.setAttribute('href', liveApkUrl);
+directApkBtn?.addEventListener('click', () => {
+  const targetUrl = liveApkUrl || './FragHexa.apk';
+  directApkBtn.setAttribute('href', targetUrl);
+  if (targetUrl.startsWith('http')) {
     directApkBtn.setAttribute('target', '_blank');
     directApkBtn.setAttribute('rel', 'noopener');
-  } else {
-    e.preventDefault();
   }
 });
 
@@ -227,84 +225,112 @@ document.querySelectorAll('.modal').forEach((modal) => {
   });
 });
 
-// Sync Live Stats, APK Link & All 3 Phone Sections from Admin (appConfig/website)
-fetch('/api/site-config', { cache: 'no-store' })
-  .then((res) => res.json())
-  .then((data) => {
-    if (!data || data.status === false) return;
+function applySiteConfig(data) {
+  if (!data || data.status === false) return;
 
-    // 1. Update Live Stats Bar
-    const stats = data.stats || {};
-    const statPlayers = document.getElementById('statPlayers');
-    const statMatches = document.getElementById('statMatches');
-    const statModes = document.getElementById('statModes');
+  // 1. Update Live Stats Bar
+  const stats = data.stats || {};
+  const statPlayers = document.getElementById('statPlayers');
+  const statMatches = document.getElementById('statMatches');
+  const statModes = document.getElementById('statModes');
 
-    if (statPlayers && typeof stats.registeredPlayers === 'number') {
-      statPlayers.textContent = String(stats.registeredPlayers);
+  if (statPlayers && typeof stats.registeredPlayers === 'number') {
+    statPlayers.textContent = String(stats.registeredPlayers);
+  }
+  if (statMatches && typeof stats.matchesCompleted === 'number') {
+    statMatches.textContent = String(stats.matchesCompleted);
+  }
+  if (statModes && typeof stats.gameModesLive === 'number') {
+    statModes.textContent = String(stats.gameModesLive);
+  }
+
+  document.querySelectorAll('.dark-stats-bar .stat-box').forEach((box) => {
+    const label = (box.querySelector('.stat-label')?.textContent || '').trim().toLowerCase();
+    const num = box.querySelector('.stat-num');
+    if (label === 'new tournaments' && num && typeof stats.newTournaments === 'number') {
+      num.textContent = String(stats.newTournaments);
     }
-    if (statMatches && typeof stats.matchesCompleted === 'number') {
-      statMatches.textContent = String(stats.matchesCompleted);
+  });
+
+  // 2. Update APK Link & Version
+  const ver = (data.apkVersion || 'v1.0.0').trim();
+  if (typeof data.apkUrl === 'string' && data.apkUrl.trim()) {
+    liveApkUrl = data.apkUrl.trim();
+  }
+  if (directApkBtn) {
+    directApkBtn.setAttribute('href', liveApkUrl);
+    directApkBtn.textContent = `Start APK Download (${ver})`;
+  }
+  const qrImg = downloadModal?.querySelector('.qr-box img');
+  if (qrImg) {
+    const fullApkUrl = liveApkUrl.startsWith('http')
+      ? liveApkUrl
+      : `${window.location.origin}/FragHexa.apk`;
+    qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(fullApkUrl)}`;
+  }
+
+  // 3. Inject Admin Screenshots into ALL Phone Sections
+  const shots = data.screenshots || {};
+  if (shots.home) liveScreenMap['screen-home.png'] = shots.home;
+  if (shots.wallet) liveScreenMap['screen-wallet.png'] = shots.wallet;
+  if (shots.addCoins) liveScreenMap['screen-addcoins.png'] = shots.addCoins;
+  if (shots.withdraw) liveScreenMap['screen-withdraw.png'] = shots.withdraw;
+  if (shots.support) liveScreenMap['screen-support.png'] = shots.support;
+
+  document.querySelectorAll('img.iphone18-img').forEach((img) => {
+    const origSrc = img.getAttribute('data-orig-src') || img.getAttribute('src') || '';
+    if (!img.getAttribute('data-orig-src')) {
+      img.setAttribute('data-orig-src', origSrc);
     }
-    if (statModes && typeof stats.gameModesLive === 'number') {
-      statModes.textContent = String(stats.gameModesLive);
-    }
-
-    document.querySelectorAll('.dark-stats-bar .stat-box').forEach((box) => {
-      const label = (box.querySelector('.stat-label')?.textContent || '').trim().toLowerCase();
-      const num = box.querySelector('.stat-num');
-      if (label === 'new tournaments' && num && typeof stats.newTournaments === 'number') {
-        num.textContent = String(stats.newTournaments);
-      }
-    });
-
-    // 2. Update APK Link & Version across index.html + how-to-install.html
-    const ver = (data.apkVersion || 'v1.0.0').trim();
-    if (typeof data.apkUrl === 'string' && data.apkUrl.trim()) {
-      liveApkUrl = data.apkUrl.trim();
-      if (directApkBtn) {
-        directApkBtn.setAttribute('href', liveApkUrl);
-        directApkBtn.setAttribute('target', '_blank');
-        directApkBtn.setAttribute('rel', 'noopener');
-        directApkBtn.textContent = `Start APK Download (${ver})`;
-      }
-      const qrImg = downloadModal?.querySelector('.qr-box img');
-      if (qrImg) {
-        qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(liveApkUrl)}`;
-      }
-    }
-
-    // 3. Inject Admin Screenshots into ALL 3 Sections (Hero 2 Phones + Wallet 2 Phones + App Preview 5 Phones)
-    const shots = data.screenshots || {};
-    if (shots.home) liveScreenMap['screen-home.png'] = shots.home;
-    if (shots.wallet) liveScreenMap['screen-wallet.png'] = shots.wallet;
-    if (shots.addCoins) liveScreenMap['screen-addcoins.png'] = shots.addCoins;
-    if (shots.withdraw) liveScreenMap['screen-withdraw.png'] = shots.withdraw;
-    if (shots.support) liveScreenMap['screen-support.png'] = shots.support;
-
-    document.querySelectorAll('img.iphone18-img').forEach((img) => {
-      const origSrc = img.getAttribute('data-orig-src') || img.getAttribute('src') || '';
-      if (!img.getAttribute('data-orig-src')) {
-        img.setAttribute('data-orig-src', origSrc);
-      }
-      const mapped = liveScreenMap[origSrc];
-      if (mapped && mapped !== origSrc) {
-        img.onload = () => {
-          img.parentElement?.classList.remove('no-img');
-        };
+    const mapped = liveScreenMap[origSrc];
+    if (mapped && mapped !== origSrc) {
+      img.onload = () => {
         img.parentElement?.classList.remove('no-img');
-        img.src = mapped;
-      }
-    });
+      };
+      img.parentElement?.classList.remove('no-img');
+      img.src = mapped;
+    }
+  });
 
-    document.querySelectorAll('.preview-item').forEach((item) => {
-      const origDataImg = item.getAttribute('data-orig-img') || item.getAttribute('data-img') || '';
-      if (!item.getAttribute('data-orig-img')) {
-        item.setAttribute('data-orig-img', origDataImg);
+  document.querySelectorAll('.preview-item').forEach((item) => {
+    const origDataImg = item.getAttribute('data-orig-img') || item.getAttribute('data-img') || '';
+    if (!item.getAttribute('data-orig-img')) {
+      item.setAttribute('data-orig-img', origDataImg);
+    }
+    const mapped = liveScreenMap[origDataImg];
+    if (mapped) {
+      item.setAttribute('data-img', mapped);
+    }
+  });
+}
+
+// Sync Live Stats, APK Link & Screenshots with 5-Minute Local Cache
+(function initSiteConfig() {
+  const CACHE_KEY = 'fragHexaSiteCfgCache_v1';
+  const CACHE_TTL = 5 * 60 * 1000;
+
+  try {
+    const raw = localStorage.getItem(CACHE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && parsed.data) {
+        applySiteConfig(parsed.data);
+        if (Date.now() - (parsed.savedAt || 0) < CACHE_TTL) {
+          return;
+        }
       }
-      const mapped = liveScreenMap[origDataImg];
-      if (mapped) {
-        item.setAttribute('data-img', mapped);
+    }
+  } catch (_) {}
+
+  fetch('/api/site-config')
+    .then((res) => res.json())
+    .then((data) => {
+      if (data && data.status !== false) {
+        applySiteConfig(data);
+        try {
+          localStorage.setItem(CACHE_KEY, JSON.stringify({ data, savedAt: Date.now() }));
+        } catch (_) {}
       }
-    });
-  })
-  .catch(() => {});
+    })
+    .catch(() => {});
+})();
