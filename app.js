@@ -332,10 +332,12 @@ function applySiteConfig(data) {
 
 // Sync Live Stats, APK Link & Screenshots with 5-Minute Local Cache
 (function initSiteConfig() {
-  const CACHE_KEY = 'fragHexaSiteCfgCache_v2';
+  const CACHE_KEY = 'fragHexaSiteCfgCache_v3';
   const CACHE_TTL = 5 * 60 * 1000;
 
   try {
+    localStorage.removeItem('fragHexaSiteCfgCache_v1');
+    localStorage.removeItem('fragHexaSiteCfgCache_v2');
     const raw = localStorage.getItem(CACHE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
@@ -369,9 +371,12 @@ function applySiteConfig(data) {
       }
 
       const apiCompleted = Number(baseStats.matchesCompleted || 0);
-      const fsCompleted = Number(fsStats.completedMatches || 0);
       const fsArchived = Number(fsStats.archivedCompletedMatches || 0);
-      baseStats.matchesCompleted = Math.max(fsCompleted, apiCompleted + fsArchived);
+      const fsTotalCompleted = typeof fsStats.completedMatches === 'number'
+        ? fsStats.completedMatches
+        : (apiCompleted + fsArchived);
+
+      baseStats.matchesCompleted = Math.max(apiCompleted, fsTotalCompleted);
     }
 
     merged.stats = baseStats;
