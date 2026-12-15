@@ -225,6 +225,32 @@ document.querySelectorAll('.modal').forEach((modal) => {
   });
 });
 
+function readFirestoreNum(fields, key) {
+  const entry = fields && fields[key];
+  if (!entry) return null;
+  if (entry.integerValue != null) return Number(entry.integerValue);
+  if (entry.doubleValue != null) return Number(entry.doubleValue);
+  return null;
+}
+
+function fetchArchivedStatsDoc() {
+  const url = 'https://firestore.googleapis.com/v1/projects/frag-hexa/databases/(default)/documents/appConfig/stats';
+  return fetch(url)
+    .then((res) => (res.ok ? res.json() : null))
+    .then((doc) => {
+      const f = doc && doc.fields;
+      if (!f) return null;
+      return {
+        registeredPlayers: readFirestoreNum(f, 'registeredPlayers'),
+        completedMatches: readFirestoreNum(f, 'completedMatches'),
+        archivedCompletedMatches: readFirestoreNum(f, 'archivedCompletedMatches') || 0,
+        liveGameModes: readFirestoreNum(f, 'liveGameModes'),
+        newTournaments: readFirestoreNum(f, 'newTournaments')
+      };
+    })
+    .catch(() => null);
+}
+
 function applySiteConfig(data) {
   if (!data || data.status === false) return;
 
@@ -306,7 +332,7 @@ function applySiteConfig(data) {
 
 // Sync Live Stats, APK Link & Screenshots with 5-Minute Local Cache
 (function initSiteConfig() {
-  const CACHE_KEY = 'fragHexaSiteCfgCache_v1';
+  const CACHE_KEY = 'fragHexaSiteCfgCache_v2';
   const CACHE_TTL = 5 * 60 * 1000;
 
   try {
@@ -322,15 +348,36 @@ function applySiteConfig(data) {
     }
   } catch (_) {}
 
-  fetch('/api/site-config')
-    .then((res) => res.json())
-    .then((data) => {
-      if (data && data.status !== false) {
-        applySiteConfig(data);
-        try {
-          localStorage.setItem(CACHE_KEY, JSON.stringify({ data, savedAt: Date.now() }));
-        } catch (_) {}
+  Promise.all([
+    fetch('/api/site-config').then((res) => (res.ok ? res.json() : null)).catch(() => null),
+    fetchArchivedStatsDoc()
+  ]).then(([apiData, fsStats]) => {
+    if ((!apiData || apiData.status === false) && !fsStats) return;
+
+    const merged = Object.assign({ status: true }, apiData || {});
+    const baseStats = Object.assign({}, merged.stats || {});
+
+    if (fsStats) {
+      if (typeof baseStats.registeredPlayers !== 'number' && typeof fsStats.registeredPlayers === 'number') {
+        baseStats.registeredPlayers = fsStats.registeredPlayers;
       }
-    })
-    .catch(() => {});
+      if (typeof baseStats.gameModesLive !== 'number' && typeof fsStats.liveGameModes === 'number') {
+        baseStats.gameModesLive = fsStats.liveGameModes;
+      }
+      if (typeof baseStats.newTournaments !== 'number' && typeof fsStats.newTournaments === 'number') {
+        baseStats.newTournaments = fsStats.newTournaments;
+      }
+
+      const apiCompleted = Number(baseStats.matchesCompleted || 0);
+      const fsCompleted = Number(fsStats.completedMatches || 0);
+      const fsArchived = Number(fsStats.archivedCompletedMatches || 0);
+      baseStats.matchesCompleted = Math.max(fsCompleted, apiCompleted + fsArchived);
+    }
+
+    merged.stats = baseStats;
+    applySiteConfig(merged);
+    try {
+      localStorage.setItem(CACHE_KEY, JSON.stringify({ data: merged, savedAt: Date.now() }));
+    } catch (_) {}
+  });
 })();
